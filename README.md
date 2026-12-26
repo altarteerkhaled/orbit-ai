@@ -34,11 +34,7 @@ Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and
 ## Documentation
 
 - [Set up and update](SETUP.md)
-- [Project overview (PDF)](docs/Orbit-AI-Overview.pdf)
-- [Architecture](docs/architecture.md)
-- [Installation](docs/installation.md)
-- [Configuration](docs/configuration.md)
-- [Security](docs/security.md)
+- [Full documentation (PDF)](docs/Orbit-AI-Overview.pdf): features, architecture, security, settings and installation
 
 ## Commands
 
@@ -51,3 +47,4 @@ Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and
 | `npm run demo` | Serve the demo website on port 4200 |
 | `npm run bridge:install` / `bridge:uninstall` | Install or remove the bridge for the current user |
 | `npm run mcp:register` | Give terminal Claude Code sessions the browser tools |
+| `npm run docs` | Rebuild the PDF from `docs/pdf-source` |

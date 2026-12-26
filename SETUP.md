@@ -64,7 +64,7 @@ Edit `~/.config/orbit-ai/config.json`. The installer creates it.
 - `allowedOrigins`: the websites Orbit AI may work on.
 - `projectRoots`: every folder directly inside these becomes a project you can choose.
 
-Save the file, then select **Settings → Reconnect** in the panel. Every setting is explained in [Configuration](docs/configuration.md).
+Save the file, then select **Settings → Reconnect** in the panel. Every setting is explained in the [documentation PDF](docs/Orbit-AI-Overview.pdf), under Settings.
 
 ## Update to a new version
 
@@ -107,7 +107,7 @@ You do not need **Load unpacked** again. Your settings file is kept.
 | The website is not approved | Add it to `allowedOrigins`, then **Settings → Reconnect** |
 | Orbit AI does not react on a page | Refresh the page, then select **Allow access** if it is shown |
 
-Personal Claude logins are blocked by default. See [Installation](docs/installation.md#3-configure-claude-authentication).
+Personal Claude logins are blocked by default. See Installation in the [documentation PDF](docs/Orbit-AI-Overview.pdf).
 
 ## Remove it
 
