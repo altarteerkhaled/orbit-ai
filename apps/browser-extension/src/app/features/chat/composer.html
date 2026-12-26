@@ -1,0 +1,79 @@
+@if (gateway.inspectionError(); as error) {
+  <orbit-error-notice [error]="error" />
+}
+@if (notebook.selections().length) {
+  <section>
+    <h2>Selected components</h2>
+    <orbit-note-list
+      [notes]="notebook.selections()"
+      [editable]="true"
+      (removed)="notebook.remove($event)"
+    />
+  </section>
+}
+@if (gateway.inspecting()) {
+  <p class="hint" role="status">Click an element on the page. Press Esc to cancel.</p>
+}
+@if (conversation.autoMode()) {
+  <p class="hint" role="status">
+    Auto mode is on. Actions run without asking, except form submissions.
+  </p>
+}
+<form (submit)="$event.preventDefault(); submit()">
+  <textarea
+    rows="2"
+    maxlength="20000"
+    aria-label="Message"
+    [placeholder]="
+      notebook.selections().length
+        ? 'What should Claude do with the selected components?'
+        : 'Ask Claude or select an element on this page...'
+    "
+    [value]="draft()"
+    (input)="updateDraft($event)"
+    (keydown.enter)="submitOnEnter($event)"
+  ></textarea>
+  <div class="actions">
+    @if (inspectorEnabled()) {
+      <button
+        type="button"
+        class="select"
+        [class.active]="gateway.inspecting()"
+        [attr.aria-pressed]="gateway.inspecting()"
+        [disabled]="!canInspect()"
+        (click)="toggleInspection()"
+      >
+        <orbit-icon name="cursor" [size]="16" />
+        {{ gateway.inspecting() ? 'Cancel selection' : 'Select element' }}
+      </button>
+    }
+    @if (conversation.autoModeAllowed()) {
+      <button
+        type="button"
+        class="select"
+        title="Run actions without asking. Form submissions still ask."
+        [class.active]="conversation.autoMode()"
+        [attr.aria-pressed]="conversation.autoMode()"
+        [disabled]="conversation.running()"
+        (click)="conversation.autoMode.set(!conversation.autoMode())"
+      >
+        <orbit-icon name="auto" [size]="16" />
+        Auto {{ conversation.autoMode() ? 'on' : 'off' }}
+      </button>
+    }
+    @if (conversation.running()) {
+      <button type="button" class="submit stop" aria-label="Stop" (click)="conversation.stop()">
+        <orbit-icon name="stop" />
+      </button>
+    } @else {
+      <button
+        type="submit"
+        class="submit"
+        aria-label="Send"
+        [disabled]="!canSubmit()"
+      >
+        <orbit-icon name="send" />
+      </button>
+    }
+  </div>
+</form>

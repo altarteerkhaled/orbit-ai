@@ -1,0 +1,35 @@
+{
+  "name": "orbit-ai",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "schema": "node scripts/generate-schema.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "demo": "node scripts/demo.mjs",
+    "bridge:install": "node scripts/install.mjs",
+    "bridge:uninstall": "node scripts/uninstall.mjs",
+    "mcp:register": "node scripts/register-mcp.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@puppeteer/browsers": "^3.3.3",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "~5.9",
+    "vitest": "^4.1.12"
+  }
+}

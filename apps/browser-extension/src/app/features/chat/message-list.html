@@ -1,0 +1,42 @@
+@for (item of conversation.items(); track item.id) {
+  @switch (item.kind) {
+    @case ('user') {
+      <article class="user" aria-label="You">
+        <p>{{ item.text }}</p>
+        @if (item.notes; as notes) {
+          <orbit-note-list [notes]="notes" />
+        }
+      </article>
+    }
+    @case ('assistant') {
+      <article class="assistant" aria-label="Assistant">
+        <orbit-logo [size]="22" />
+        <div class="markdown" [innerHTML]="item.text | markdown"></div>
+      </article>
+    }
+    @case ('activity') {
+      <orbit-activity-row [activity]="item.activity" />
+    }
+    @case ('approval') {
+      <orbit-approval-card
+        [item]="item"
+        (answered)="conversation.answer(item, $event)"
+        (expired)="conversation.expire(item.approval.requestId)"
+      />
+    }
+    @case ('warning') {
+      <orbit-security-warning [excerpt]="item.excerpt" />
+    }
+    @case ('error') {
+      <orbit-error-notice [error]="item.error" />
+    }
+    @case ('note') {
+      <p class="note">{{ item.text }}</p>
+    }
+  }
+}
+@if (conversation.running() && !conversation.awaitingApproval()) {
+  <div class="thinking" role="status" aria-label="Working">
+    <span></span><span></span><span></span>
+  </div>
+}

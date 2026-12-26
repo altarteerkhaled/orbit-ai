@@ -1,0 +1,56 @@
+{
+  "application": {
+    "name": "Orbit AI",
+    "primaryColor": "#C8102E",
+    "accentColor": "#A50D26",
+    "theme": "light"
+  },
+  "features": {
+    "chat": true,
+    "elementInspector": true,
+    "browserAutomation": true,
+    "sourceCodeAccess": false,
+    "sourceCodeEditing": false
+  },
+  "browser": {
+    "enabled": true,
+    "activeTabOnly": true,
+    "allowedOrigins": [],
+    "blockedOrigins": [],
+    "allowNavigation": false,
+    "allowClick": false,
+    "allowTextInput": false,
+    "allowScroll": true,
+    "allowPageReading": true
+  },
+  "dataCollection": {
+    "elementHtml": true,
+    "elementText": true,
+    "elementCss": true,
+    "sensitiveDataRedaction": true
+  },
+  "approvals": {
+    "browserNavigation": "required",
+    "browserClick": "required",
+    "browserTextInput": "required",
+    "formSubmission": "required",
+    "sourceCodeChanges": "required"
+  },
+  "claude": {
+    "allowedAuthentication": ["apiKey", "bedrock", "vertex", "foundry", "gateway"],
+    "allowTerminalSessions": false,
+    "allowAutoMode": false,
+    "sessionTimeoutSeconds": 1800,
+    "taskTimeoutSeconds": 600,
+    "actionTimeoutSeconds": 20,
+    "approvalTimeoutSeconds": 120,
+    "maxBrowserActionsPerTask": 20,
+    "allowedProjectDirectories": [],
+    "projectRoots": [],
+    "projects": []
+  },
+  "privacy": {
+    "persistConversations": false,
+    "maxSavedConversations": 3
+  }
+}

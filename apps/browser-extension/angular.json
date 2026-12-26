@@ -1,0 +1,33 @@
+{
+  "$schema": "../../node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "analytics": false },
+  "projects": {
+    "side-panel": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "orbit",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": { "base": "../../dist/extension", "browser": "" },
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.app.json",
+            "styles": ["src/styles/global.css"],
+            "assets": [{ "glob": "**/*", "input": "src/assets", "output": "." }],
+            "outputHashing": "none",
+            "optimization": {
+              "scripts": true,
+              "styles": { "minify": true, "inlineCritical": false },
+              "fonts": false
+            },
+            "budgets": [{ "type": "initial", "maximumWarning": "900kB", "maximumError": "1.2MB" }]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<section>
+  <h2>Claude connection</h2>
+  <div class="row">
+    <orbit-connection-badge />
+    <button type="button" class="button" (click)="gateway.dispatch({ type: 'reconnect' })">
+      Reconnect
+    </button>
+  </div>
+  @if (gateway.connection().error; as error) {
+    <orbit-error-notice [error]="error" />
+  }
+</section>
+
+<section>
+  <h2>Appearance</h2>
+  <div class="themes" role="radiogroup" aria-label="Theme">
+    @for (option of themes; track option) {
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="theme() === option"
+        (click)="setTheme(option)"
+      >
+        {{ option }}
+      </button>
+    }
+  </div>
+</section>
+
+@if (policy(); as policy) {
+  <section>
+    <h2>Features</h2>
+    @for (feature of features(); track feature.name) {
+      <label class="row">
+        <span>{{ feature.label }}</span>
+        @if (feature.permitted) {
+          <input
+            type="checkbox"
+            [checked]="feature.enabled"
+            (change)="toggleFeature(feature.name, $event)"
+          />
+        } @else {
+          <span class="managed"><orbit-icon name="lock" [size]="13" />Off by company</span>
+        }
+      </label>
+    }
+  </section>
+
+  <section class="company">
+    <h2><orbit-icon name="lock" [size]="14" />Managed by your company</h2>
+    <h3>Browser actions</h3>
+    <dl>
+      @for (permission of automation(); track permission.label) {
+        <dt>{{ permission.label }}</dt>
+        <dd>{{ permission.status }}</dd>
+      }
+    </dl>
+    <h3>Approved websites</h3>
+    <ul>
+      @for (origin of policy.browser.allowedOrigins; track origin) {
+        <li>{{ origin }}</li>
+      } @empty {
+        <li>None</li>
+      }
+    </ul>
+    <h3>Project folders</h3>
+    <ul>
+      @for (root of policy.claude.projectRoots; track root) {
+        <li>Any project in {{ root }}</li>
+      }
+      @for (directory of policy.claude.allowedProjectDirectories; track directory) {
+        <li>{{ directory }}</li>
+      }
+      @if (!policy.claude.projectRoots.length && !policy.claude.allowedProjectDirectories.length) {
+        <li>None</li>
+      }
+    </ul>
+    <h3>Limits</h3>
+    <dl>
+      <dt>Actions per task</dt>
+      <dd>{{ policy.claude.maxBrowserActionsPerTask }}</dd>
+      <dt>Terminal sessions</dt>
+      <dd>{{ policy.claude.allowTerminalSessions ? 'Allowed' : 'Blocked' }}</dd>
+      <dt>Auto mode</dt>
+      <dd>{{ policy.claude.allowAutoMode ? 'Allowed' : 'Blocked' }}</dd>
+      <dt>Saved conversations</dt>
+      <dd>{{ policy.privacy.persistConversations
+            ? 'Last ' + policy.privacy.maxSavedConversations
+            : 'Off' }}</dd>
+      <dt>Policy source</dt>
+      <dd>{{ policyOrigin() }}</dd>
+    </dl>
+  </section>
+}

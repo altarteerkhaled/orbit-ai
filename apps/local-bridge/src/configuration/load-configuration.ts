@@ -1,0 +1,67 @@
+import { readFile, stat } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import {
+  applyManagedConfiguration,
+  type Configuration,
+  defaultConfiguration,
+  expandHome,
+  managedConfigurationSchema,
+} from '@orbit/configuration';
+import { OrbitError, type PolicySource } from '@orbit/shared-types';
+
+const WRITABLE_BY_OTHERS = 0o022;
+
+export interface ConfigurationPaths {
+  administrator: string;
+  development: string;
+}
+
+export interface LoadedConfiguration {
+  configuration: Configuration;
+  source: PolicySource;
+}
+
+export const configurationPaths: ConfigurationPaths = {
+  administrator: '/etc/orbit-ai/config.json',
+  development: join(homedir(), '.config/orbit-ai/config.json'),
+};
+
+export async function loadConfiguration(
+  paths: ConfigurationPaths = configurationPaths,
+  administratorUid = 0,
+): Promise<LoadedConfiguration> {
+  try {
+    if (await exists(paths.administrator)) {
+      await assertProtected(paths.administrator, administratorUid);
+      return { configuration: await read(paths.administrator), source: 'administrator' };
+    }
+    return { configuration: await read(paths.development), source: 'development' };
+  } catch {
+    throw new OrbitError('INVALID_CONFIGURATION');
+  }
+}
+
+async function exists(path: string): Promise<boolean> {
+  try {
+    await stat(path);
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      return false;
+    }
+    throw error;
+  }
+}
+
+async function assertProtected(path: string, ownerUid: number): Promise<void> {
+  const { uid, mode } = await stat(path);
+  if (uid !== ownerUid || (mode & WRITABLE_BY_OTHERS) !== 0) {
+    throw new OrbitError('INVALID_CONFIGURATION');
+  }
+}
+
+async function read(path: string): Promise<Configuration> {
+  const managed = managedConfigurationSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+  return expandHome(applyManagedConfiguration(defaultConfiguration, managed), homedir());
+}

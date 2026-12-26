@@ -1,0 +1,149 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+article,
+.note {
+  animation: appear 160ms ease-out;
+}
+
+.user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: var(--radius) var(--radius) 2px var(--radius);
+  background: var(--tint);
+}
+
+.user p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user orbit-note-list {
+  display: block;
+  margin-top: 8px;
+}
+
+.assistant {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.markdown {
+  overflow-wrap: anywhere;
+}
+
+.markdown ::ng-deep > :first-child {
+  margin-top: 0;
+}
+
+.markdown ::ng-deep > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown ::ng-deep :is(p, ul, ol, pre, table, blockquote) {
+  margin: 0 0 10px;
+}
+
+.markdown ::ng-deep :is(h1, h2, h3, h4) {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.markdown ::ng-deep :is(ul, ol) {
+  padding-left: 20px;
+}
+
+.markdown ::ng-deep a {
+  color: var(--primary);
+}
+
+.markdown ::ng-deep code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  font: 12.5px/1.5 ui-monospace, 'JetBrains Mono', monospace;
+}
+
+.markdown ::ng-deep pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface-muted);
+}
+
+.markdown ::ng-deep pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown ::ng-deep table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.markdown ::ng-deep :is(th, td) {
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.thinking {
+  display: flex;
+  gap: 5px;
+  padding: 4px 0 4px 32px;
+}
+
+.thinking span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+.thinking span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.thinking span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes pulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

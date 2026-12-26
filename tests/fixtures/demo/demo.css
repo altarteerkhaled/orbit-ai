@@ -1,0 +1,68 @@
+body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  color: #1f2937;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+}
+
+input,
+select,
+textarea,
+button {
+  padding: 9px 12px;
+  border: 1px solid #c7ccd4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.export {
+  background: #1d4ed8;
+}
+
+#search {
+  background: #15803d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 9px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.activity {
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}

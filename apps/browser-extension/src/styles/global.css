@@ -1,0 +1,136 @@
+:root {
+  --primary: #c8102e;
+  --accent: #a50d26;
+  --surface: #ffffff;
+  --surface-muted: #f7f8fa;
+  --text: #1f2937;
+  --text-muted: #5b6472;
+  --border: #e5e7eb;
+  --tint: #fff1f3;
+  --success: #16a34a;
+  --warning: #b45309;
+  --radius: 10px;
+  --radius-small: 6px;
+  color-scheme: light;
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --surface: #16191f;
+  --surface-muted: #1f242c;
+  --text: #eceef2;
+  --text-muted: #a3abb8;
+  --border: #323945;
+  --tint: #3a1a21;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 280px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+button,
+textarea,
+select,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.button.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.button.primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

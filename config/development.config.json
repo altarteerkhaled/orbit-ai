@@ -1,0 +1,14 @@
+{
+  "browser": {
+    "allowedOrigins": ["http://localhost:4200"],
+    "allowNavigation": true,
+    "allowClick": true,
+    "allowTextInput": true
+  },
+  "claude": {
+    "allowTerminalSessions": true
+  },
+  "privacy": {
+    "persistConversations": true
+  }
+}

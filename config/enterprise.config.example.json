@@ -1,0 +1,24 @@
+{
+  "features": {
+    "sourceCodeAccess": true,
+    "sourceCodeEditing": false
+  },
+  "browser": {
+    "allowedOrigins": ["https://requests.example.com", "https://*.internal.example.com"],
+    "blockedOrigins": ["https://payroll.internal.example.com"],
+    "allowNavigation": true,
+    "allowClick": true,
+    "allowTextInput": false
+  },
+  "claude": {
+    "allowedAuthentication": ["gateway", "bedrock"],
+    "allowedProjectDirectories": ["/srv/projects/requests-frontend"],
+    "projectRoots": ["~/projects"],
+    "projects": [
+      {
+        "origin": "https://requests.example.com",
+        "directory": "/srv/projects/requests-frontend"
+      }
+    ]
+  }
+}

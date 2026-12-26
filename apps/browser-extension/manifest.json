@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzQ6VdW1d5ziEkSWLsAag+SFVKVf6Qw9rDDav9tISAA7wkV76+7CjsqU12sY3mAzB6aIyf08t0XStc4DudVa2cX4jaOrL9B1XOgWqYVlUnDJveZfvPCo4UTqulnssQTSuxkFPzg4BsVusyNDcx0ofilZRPArzOI5dsMkaTcLFAekYEqlXnQTOfNTvKlvI8if9Nt3ml7pBo3VLlZIEP2wK/WzW5/ydPsGYi1wg9G1U7h6mX/ZB/gY4jMybmBVJ+/VRYzOCqNfUvd4HBKgWY0EgweLZPMST7Hy1vrrLk8n84SK/dfUQ02K1TRXnbGvvmmIZAaFGRyd5C6sCK/QKlkrZDwIDAQAB",
+  "name": "Orbit AI",
+  "description": "Company-controlled AI assistant for approved websites, powered by Claude.",
+  "version": "0.4.1",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "sidePanel",
+    "nativeMessaging",
+    "scripting",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Orbit AI"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "storage": {
+    "managed_schema": "managed-schema.json"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

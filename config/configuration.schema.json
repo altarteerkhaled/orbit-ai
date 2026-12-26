@@ -1,0 +1,256 @@
+{
+  "title": "Company configuration",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "application": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "chat": {
+          "type": "boolean"
+        },
+        "elementInspector": {
+          "type": "boolean"
+        },
+        "browserAutomation": {
+          "type": "boolean"
+        },
+        "sourceCodeAccess": {
+          "type": "boolean"
+        },
+        "sourceCodeEditing": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "browser": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "activeTabOnly": {
+          "type": "boolean"
+        },
+        "allowedOrigins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?:\\/\\/(\\*\\.)?[A-Za-z0-9.-]+(:\\d{1,5})?$"
+          }
+        },
+        "blockedOrigins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?:\\/\\/(\\*\\.)?[A-Za-z0-9.-]+(:\\d{1,5})?$"
+          }
+        },
+        "allowNavigation": {
+          "type": "boolean"
+        },
+        "allowClick": {
+          "type": "boolean"
+        },
+        "allowTextInput": {
+          "type": "boolean"
+        },
+        "allowScroll": {
+          "type": "boolean"
+        },
+        "allowPageReading": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataCollection": {
+      "type": "object",
+      "properties": {
+        "elementHtml": {
+          "type": "boolean"
+        },
+        "elementText": {
+          "type": "boolean"
+        },
+        "elementCss": {
+          "type": "boolean"
+        },
+        "sensitiveDataRedaction": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "approvals": {
+      "type": "object",
+      "properties": {
+        "browserNavigation": {
+          "type": "string",
+          "enum": [
+            "required",
+            "notRequired"
+          ]
+        },
+        "browserClick": {
+          "type": "string",
+          "enum": [
+            "required",
+            "notRequired"
+          ]
+        },
+        "browserTextInput": {
+          "type": "string",
+          "enum": [
+            "required",
+            "notRequired"
+          ]
+        },
+        "formSubmission": {
+          "type": "string",
+          "enum": [
+            "required",
+            "notRequired"
+          ]
+        },
+        "sourceCodeChanges": {
+          "type": "string",
+          "enum": [
+            "required",
+            "notRequired"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "claude": {
+      "type": "object",
+      "properties": {
+        "allowedAuthentication": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "apiKey",
+              "bedrock",
+              "vertex",
+              "foundry",
+              "gateway",
+              "claudeSubscription"
+            ]
+          }
+        },
+        "allowTerminalSessions": {
+          "type": "boolean"
+        },
+        "allowAutoMode": {
+          "type": "boolean"
+        },
+        "sessionTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 86400
+        },
+        "taskTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 3600
+        },
+        "actionTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "approvalTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 600
+        },
+        "maxBrowserActionsPerTask": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "allowedProjectDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(\\/|~\\/)"
+          }
+        },
+        "projectRoots": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(\\/|~\\/)"
+          }
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "pattern": "^https?:\\/\\/(\\*\\.)?[A-Za-z0-9.-]+(:\\d{1,5})?$"
+              },
+              "directory": {
+                "type": "string",
+                "pattern": "^(\\/|~\\/)"
+              }
+            },
+            "required": [
+              "origin",
+              "directory"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "persistConversations": {
+          "type": "boolean"
+        },
+        "maxSavedConversations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
