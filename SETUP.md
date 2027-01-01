@@ -4,7 +4,8 @@
 
 You need:
 
-- Linux with Google Chrome 120 or newer
+- Linux, or Windows 10 or 11, with Google Chrome 120 or newer
+- Git
 - Node.js 20.19 or newer (24 recommended)
 - Claude Code, installed and signed in
 
@@ -13,6 +14,8 @@ Get your security team's approval for the extension and the Claude sign-in metho
 ## First setup
 
 **1. Get the project and install the bridge**
+
+On Linux:
 
 ```sh
 git clone https://github.com/altarteerkhaled/orbit-ai.git
@@ -24,6 +27,31 @@ npm run bridge:install
 ```
 
 Without `nvm`, skip that line and check your version with `node --version`.
+
+On Windows:
+
+1. Install [Google Chrome](https://www.google.com/chrome/), [Git](https://git-scm.com/download/win) and [Node.js 24](https://nodejs.org).
+2. Install Claude Code from **PowerShell**:
+
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+3. Open **Command Prompt**, run `claude` and sign in. If Windows cannot find it, add `C:\Users\<you>\.local\bin` to your PATH and open Command Prompt again.
+4. In **Command Prompt**, run these one at a time:
+
+   ```bat
+   cd %USERPROFILE%
+   git clone https://github.com/altarteerkhaled/orbit-ai.git
+   cd orbit-ai
+   npm install
+   npm run build
+   npm run bridge:install
+   ```
+
+Windows support is new and has not been tested on a real Windows computer yet.
+
+On both systems, the last command must show a path after `Claude Code:` and a `Registered for:` list.
 
 **2. Load the extension in Chrome**
 
@@ -46,7 +74,7 @@ npm run demo
 
 ## Add your websites and projects
 
-Edit `~/.config/orbit-ai/config.json`. The installer creates it.
+Edit `~/.config/orbit-ai/config.json`. The installer creates it. On Windows, `~` is your user folder: `C:\Users\<you>\.config\orbit-ai\config.json`.
 
 ```json
 {
@@ -62,13 +90,15 @@ Edit `~/.config/orbit-ai/config.json`. The installer creates it.
 ```
 
 - `allowedOrigins`: the websites Orbit AI may work on.
-- `projectRoots`: every folder directly inside these becomes a project you can choose.
+- `projectRoots`: every folder directly inside these becomes a project you can choose. On Windows, write paths with forward slashes, such as `C:/work`.
 
 Save the file, then select **Settings → Reconnect** in the panel. Every setting is explained in the [documentation PDF](docs/Orbit-AI-Overview.pdf), under Settings.
 
 ## Update to a new version
 
 **1. Get and install the new version**
+
+On Windows, use Command Prompt and skip the `nvm` line.
 
 ```sh
 cd orbit-ai
@@ -108,6 +138,17 @@ You do not need **Load unpacked** again. Your settings file is kept.
 | Orbit AI does not react on a page | Refresh the page, then select **Allow access** if it is shown |
 
 Personal Claude logins are blocked by default. See Installation in the [documentation PDF](docs/Orbit-AI-Overview.pdf).
+
+## Company policy file
+
+When this file exists, the personal settings file is ignored.
+
+| System | File | Protection |
+|---|---|---|
+| Linux | `/etc/orbit-ai/config.json` | Owned by root and writable only by root |
+| Windows | `C:\Program Files\orbit-ai\config.json` | Not writable by the user |
+
+Orbit AI locks itself if the file is not protected.
 
 ## Remove it
 

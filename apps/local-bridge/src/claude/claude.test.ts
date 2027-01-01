@@ -9,7 +9,7 @@ import { Task } from '../sessions/task-registry';
 import { classifyAuthentication } from './agent-sdk-client';
 import type { ConversationOptions } from './claude-client';
 import { composePrompt } from './compose-prompt';
-import { SourceCodeGuard } from './source-code-guard';
+import { isAmbiguousWindowsPath, SourceCodeGuard } from './source-code-guard';
 
 let directory: string;
 let project: string;
@@ -74,6 +74,8 @@ describe('source code guard', () => {
     ['WebFetch', { url: 'https://example.com' }],
     ['mcp__other__tool', {}],
     ['Edit', { file_path: '.git/config', old_string: 'a', new_string: 'b' }],
+    ['Write', { file_path: '.Claude/settings.json', content: '' }],
+    ['Glob', { pattern: '..\\*' }],
     ['Write', { file_path: 'escape/new.ts', content: '' }],
   ])('denies %s %j', async (tool, input) => {
     expect(await createGuard().inspect(tool, input)).toBe('deny');
@@ -86,6 +88,24 @@ describe('source code guard', () => {
     const { inspect, send } = createGuard({ editing: false });
     expect(await inspect('Edit', edit)).toBe('deny');
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe('Windows paths', () => {
+  it.each([
+    ['C:\\work\\app\\main.ts', false],
+    ['src/main.ts', false],
+    ['..\\main.ts', false],
+    ['**/*.ts', false],
+    ['\\\\server\\share\\file', true],
+    ['//server/share/file', true],
+    ['\\\\?\\C:\\work', true],
+    ['C:main.ts', true],
+    ['.env::$DATA', true],
+    ['server.pem.', true],
+    ['.git \\config', true],
+  ])('treats %s as ambiguous: %s', (path, expected) => {
+    expect(isAmbiguousWindowsPath(path)).toBe(expected);
   });
 });
 

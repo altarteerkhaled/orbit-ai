@@ -17,6 +17,7 @@ import {
   PROTOCOL_VERSION,
 } from '@orbit/messaging-protocol';
 import { OrbitError } from '@orbit/shared-types';
+import { bridgeSocketPath } from '@orbit/shared-types/node';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BridgeClient } from '../../apps/browser-mcp/src/transport/bridge-client';
 import { Bridge } from '../../apps/local-bridge/src/bridge';
@@ -275,7 +276,7 @@ describe('bridge', () => {
   });
 
   it('refuses unknown tokens and drops malformed clients', async () => {
-    const socketPath = join(directory, 'orbit-ai', `bridge-${process.pid}.sock`);
+    const socketPath = bridgeSocketPath();
     await (await startBridge()).handshake();
     vi.stubEnv('ORBIT_BRIDGE_SOCKET', socketPath);
     vi.stubEnv('ORBIT_BRIDGE_TOKEN', 'forged');

@@ -3,13 +3,20 @@ import { existsSync } from 'node:fs';
 import { chmod, copyFile, cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { extensionId } from './extension-id.mjs';
+import { findClaude } from './find-claude.mjs';
+import { launcherScript } from './launcher.mjs';
 import {
+  administratorConfig,
   bridgeOutput,
   developmentConfig,
   installDirectory,
+  isWindows,
   NATIVE_HOST,
   nativeHostManifests,
+  registryKeys,
   root,
+  systemTool,
+  windowsHostManifest,
 } from './paths.mjs';
 
 if (Number(process.versions.node.split('.')[0]) < 20) {
@@ -21,19 +28,19 @@ if (!existsSync(join(bridgeOutput, 'bridge.mjs'))) {
 
 const id = process.env.ORBIT_EXTENSION_ID ?? (await extensionId());
 const claude = process.env.ORBIT_CLAUDE_PATH ?? findClaude();
-const launcher = join(installDirectory, 'orbit-bridge');
+const launcher = join(installDirectory, isWindows ? 'orbit-bridge.bat' : 'orbit-bridge');
 
 await mkdir(installDirectory, { recursive: true, mode: 0o700 });
 await cp(bridgeOutput, installDirectory, { recursive: true });
 await writeFile(
   launcher,
-  [
-    '#!/bin/sh',
-    `export ORBIT_EXTENSION_ID=${quote(id)}`,
-    `export ORBIT_CLAUDE_PATH=${quote(claude)}`,
-    `exec ${quote(process.execPath)} ${quote(join(installDirectory, 'bridge.mjs'))} "$@"`,
-    '',
-  ].join('\n'),
+  launcherScript({
+    windows: isWindows,
+    extensionId: id,
+    claude,
+    node: process.execPath,
+    bridge: join(installDirectory, 'bridge.mjs'),
+  }),
 );
 await chmod(launcher, 0o700);
 
@@ -44,13 +51,9 @@ const hostManifest = {
   type: 'stdio',
   allowed_origins: [`chrome-extension://${id}/`],
 };
-const targets = nativeHostManifests.filter(({ profile }) => existsSync(profile));
-for (const { manifest } of targets) {
-  await mkdir(dirname(manifest), { recursive: true });
-  await writeFile(manifest, `${JSON.stringify(hostManifest, null, 2)}\n`);
-}
+const registered = isWindows ? await registerOnWindows() : await registerOnLinux();
 
-if (!existsSync(developmentConfig) && !existsSync('/etc/orbit-ai/config.json')) {
+if (!existsSync(developmentConfig) && !existsSync(administratorConfig)) {
   await mkdir(dirname(developmentConfig), { recursive: true, mode: 0o700 });
   await copyFile(join(root, 'config/development.config.json'), developmentConfig);
   await chmod(developmentConfig, 0o600);
@@ -60,21 +63,36 @@ console.log(`Bridge installed in ${installDirectory}`);
 console.log(`Extension ID: ${id}`);
 console.log(`Claude Code: ${claude || 'not found, install it and run this script again'}`);
 console.log(
-  targets.length > 0
-    ? `Registered for:\n${targets.map(({ manifest }) => `  ${manifest}`).join('\n')}`
+  registered.length > 0
+    ? `Registered for:\n${registered.map((target) => `  ${target}`).join('\n')}`
     : 'No supported browser profile was found. Start the browser once and run this script again.',
 );
 
-function findClaude() {
-  try {
-    return execFileSync('/bin/sh', ['-c', 'command -v claude'], { encoding: 'utf8' }).trim();
-  } catch {
-    return '';
+async function registerOnLinux() {
+  const manifests = nativeHostManifests
+    .filter(({ profile }) => existsSync(profile))
+    .map(({ manifest }) => manifest);
+  for (const manifest of manifests) {
+    await mkdir(dirname(manifest), { recursive: true });
+    await writeHostManifest(manifest);
   }
+  return manifests;
 }
 
-function quote(value) {
-  return `'${value.replaceAll("'", "'\\''")}'`;
+async function registerOnWindows() {
+  await writeHostManifest(windowsHostManifest);
+  for (const key of registryKeys) {
+    execFileSync(
+      systemTool('reg.exe'),
+      ['add', key, '/ve', '/t', 'REG_SZ', '/d', windowsHostManifest, '/f'],
+      { stdio: ['ignore', 'ignore', 'inherit'] },
+    );
+  }
+  return registryKeys;
+}
+
+function writeHostManifest(path) {
+  return writeFile(path, `${JSON.stringify(hostManifest, null, 2)}\n`);
 }
 
 function fail(message) {

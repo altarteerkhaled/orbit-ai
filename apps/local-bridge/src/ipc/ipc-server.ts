@@ -1,6 +1,5 @@
 import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer, type Server, type Socket } from 'node:net';
-import { join } from 'node:path';
 import {
   type BridgeEndpoint,
   type IpcResponse,
@@ -8,7 +7,12 @@ import {
   MAX_IPC_LINE_LENGTH,
 } from '@orbit/messaging-protocol';
 import { captureResult } from '@orbit/shared-types';
-import { endpointFile, runtimeDirectory } from '@orbit/shared-types/node';
+import {
+  bridgeSocketPath,
+  endpointFile,
+  isWindows,
+  runtimeDirectory,
+} from '@orbit/shared-types/node';
 
 export interface ToolCall {
   token: string;
@@ -21,7 +25,7 @@ export interface ToolCall {
 type HandleToolCall = (call: ToolCall) => Promise<unknown>;
 
 export class IpcServer {
-  readonly socketPath = join(runtimeDirectory(), `bridge-${process.pid}.sock`);
+  readonly socketPath = bridgeSocketPath();
   private readonly server: Server;
   private readonly sockets = new Set<Socket>();
 
@@ -35,12 +39,14 @@ export class IpcServer {
   async start(): Promise<void> {
     await mkdir(runtimeDirectory(), { recursive: true, mode: 0o700 });
     await chmod(runtimeDirectory(), 0o700);
-    await rm(this.socketPath, { force: true });
+    await this.removeSocketFile();
     await new Promise<void>((resolve, reject) => {
       this.server.once('error', reject);
       this.server.listen(this.socketPath, resolve);
     });
-    await chmod(this.socketPath, 0o600);
+    if (!isWindows) {
+      await chmod(this.socketPath, 0o600);
+    }
   }
 
   async publishEndpoint(token: string): Promise<void> {
@@ -54,10 +60,17 @@ export class IpcServer {
       socket.destroy();
     }
     this.server.close();
-    await rm(this.socketPath, { force: true });
+    await this.removeSocketFile();
     const published = await readFile(endpointFile(), 'utf8').catch(() => '');
-    if (published.includes(this.socketPath)) {
+    if (published.includes(JSON.stringify(this.socketPath))) {
       await rm(endpointFile(), { force: true });
+    }
+  }
+
+  /** Windows named pipes are not files and disappear with the process. */
+  private async removeSocketFile(): Promise<void> {
+    if (!isWindows) {
+      await rm(this.socketPath, { force: true });
     }
   }
 

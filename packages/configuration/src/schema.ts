@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 const hexColor = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 const originPattern = z.string().regex(/^https?:\/\/(\*\.)?[A-Za-z0-9.-]+(:\d{1,5})?$/);
-const absolutePath = z.string().startsWith('/');
-const configuredPath = z.string().regex(/^(\/|~\/)/);
+const absolutePath = z.string().regex(/^(\/|[A-Za-z]:[\\/])/);
+const configuredPath = z.string().regex(/^(\/|~[\\/]|[A-Za-z]:[\\/])/);
 const approvalRule = z.enum(['required', 'notRequired']);
 const theme = z.enum(['light', 'dark', 'system']);
 

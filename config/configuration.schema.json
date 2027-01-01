@@ -203,14 +203,14 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(\\/|~\\/)"
+            "pattern": "^(\\/|~[\\\\/]|[A-Za-z]:[\\\\/])"
           }
         },
         "projectRoots": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(\\/|~\\/)"
+            "pattern": "^(\\/|~[\\\\/]|[A-Za-z]:[\\\\/])"
           }
         },
         "projects": {
@@ -224,7 +224,7 @@
               },
               "directory": {
                 "type": "string",
-                "pattern": "^(\\/|~\\/)"
+                "pattern": "^(\\/|~[\\\\/]|[A-Za-z]:[\\\\/])"
               }
             },
             "required": [

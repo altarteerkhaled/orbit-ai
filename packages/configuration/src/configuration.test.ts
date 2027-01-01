@@ -5,6 +5,7 @@ import {
   defaultConfiguration,
   disableFeatures,
   expandHome,
+  isProjectAllowed,
   managedConfigurationSchema,
   matchesOriginPattern,
   mostRestrictive,
@@ -85,6 +86,40 @@ describe('configuration', () => {
     const { claude } = expandHome(configured, '/home/me');
     expect(claude.projectRoots).toEqual(['/home/me/projects']);
     expect(claude.allowedProjectDirectories).toEqual(['/srv/a']);
+  });
+
+  it('gives Windows project paths one spelling', () => {
+    const configured = applyManagedConfiguration(
+      defaultConfiguration,
+      managedConfigurationSchema.parse({
+        claude: { projectRoots: ['~/projects', 'd:/work/'], allowedProjectDirectories: ['C:\\a'] },
+      }),
+    );
+    const { claude } = expandHome(configured, 'C:\\Users\\me');
+    expect(claude.projectRoots).toEqual(['C:\\Users\\me\\projects', 'D:\\work']);
+    expect(claude.allowedProjectDirectories).toEqual(['C:\\a']);
+  });
+
+  it.each([
+    ['D:\\work\\app', true],
+    ['D:\\work', false],
+    ['D:\\work\\app\\src', false],
+    ['D:\\work\\app/../../secret', false],
+    ['D:\\work\\..', false],
+    ['D:\\work\\app:stream', false],
+    ['D:\\workshop\\app', false],
+  ])('checks the Windows project %s: %s', (directory, expected) => {
+    const configured = applyManagedConfiguration(defaultConfiguration, {
+      claude: { projectRoots: ['D:\\work'] },
+    });
+    expect(isProjectAllowed(configured, directory)).toBe(expected);
+  });
+
+  it('refuses relative and network project paths', () => {
+    for (const path of ['projects', 'C:projects', '\\\\server\\share']) {
+      const claude = { projectRoots: [path] };
+      expect(managedConfigurationSchema.safeParse({ claude }).success).toBe(false);
+    }
   });
 
   it('lets users turn features off but never on', () => {

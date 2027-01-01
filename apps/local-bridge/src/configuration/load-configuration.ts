@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { open, readFile, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -9,6 +9,7 @@ import {
   managedConfigurationSchema,
 } from '@orbit/configuration';
 import { OrbitError, type PolicySource } from '@orbit/shared-types';
+import { isWindows } from '@orbit/shared-types/node';
 
 const WRITABLE_BY_OTHERS = 0o022;
 
@@ -23,7 +24,9 @@ export interface LoadedConfiguration {
 }
 
 export const configurationPaths: ConfigurationPaths = {
-  administrator: '/etc/orbit-ai/config.json',
+  administrator: isWindows
+    ? join(process.env['ProgramW6432'] ?? 'C:\\Program Files', 'orbit-ai', 'config.json')
+    : '/etc/orbit-ai/config.json',
   development: join(homedir(), '.config/orbit-ai/config.json'),
 };
 
@@ -55,10 +58,26 @@ async function exists(path: string): Promise<boolean> {
 }
 
 async function assertProtected(path: string, ownerUid: number): Promise<void> {
+  if (isWindows) {
+    return assertNotWritable(path);
+  }
   const { uid, mode } = await stat(path);
   if (uid !== ownerUid || (mode & WRITABLE_BY_OTHERS) !== 0) {
     throw new OrbitError('INVALID_CONFIGURATION');
   }
+}
+
+/** Windows has no owner or mode to check, so the file must refuse to open for writing. */
+export async function assertNotWritable(path: string): Promise<void> {
+  try {
+    await (await open(path, 'r+')).close();
+  } catch (error) {
+    if (['EACCES', 'EPERM'].includes((error as NodeJS.ErrnoException).code ?? '')) {
+      return;
+    }
+    throw error;
+  }
+  throw new OrbitError('INVALID_CONFIGURATION');
 }
 
 async function read(path: string): Promise<Configuration> {

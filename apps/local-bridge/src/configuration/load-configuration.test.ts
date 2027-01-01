@@ -2,9 +2,9 @@ import { chmod, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { type ConfigurationPaths, loadConfiguration } from './load-configuration';
+import { assertNotWritable, type ConfigurationPaths, loadConfiguration } from './load-configuration';
 
-const uid = process.getuid!();
+const uid = process.getuid?.() ?? 0;
 let directory: string;
 let paths: ConfigurationPaths;
 
@@ -19,7 +19,7 @@ const write = async (path: string, content: unknown, mode = 0o644) => {
   await chmod(path, mode);
 };
 
-describe('bridge configuration', () => {
+describe.skipIf(process.platform === 'win32')('bridge configuration', () => {
   it('prefers the administrator file', async () => {
     await write(paths.administrator, { browser: { allowScroll: false } });
     await write(paths.development, { browser: { allowScroll: true } });
@@ -38,6 +38,15 @@ describe('bridge configuration', () => {
     await expect(loadConfiguration(paths, uid + 1)).rejects.toThrow();
     await write(paths.administrator, { features: { chat: 'yes' } });
     await expect(loadConfiguration(paths, uid)).rejects.toThrow();
+  });
+
+  it.skipIf(uid === 0)('accepts only a file the user cannot write on Windows', async () => {
+    await write(paths.administrator, {}, 0o444);
+    await expect(assertNotWritable(paths.administrator)).resolves.toBeUndefined();
+    await write(paths.development, {}, 0o644);
+    await expect(assertNotWritable(paths.development)).rejects.toMatchObject({
+      code: 'INVALID_CONFIGURATION',
+    });
   });
 
   it('fails closed when no configuration exists', async () => {

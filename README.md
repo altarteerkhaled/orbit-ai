@@ -20,7 +20,7 @@ A company-controlled Chrome side panel that connects approved websites to Claude
 
 ## Quick start
 
-Requires Linux, Chrome 120 or newer, Node.js 20.19 or newer, and Claude Code.
+Requires Linux or Windows 10/11, Chrome 120 or newer, Node.js 20.19 or newer, and Claude Code.
 
 ```sh
 npm install
@@ -29,7 +29,7 @@ npm run bridge:install
 npm run demo
 ```
 
-Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and select the Orbit AI icon. See [Set up and update](SETUP.md) for the full steps and how to reload after an update.
+Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and select the Orbit AI icon. Windows support is new and not yet tested on a real Windows computer. See [Set up and update](SETUP.md) for the full steps and how to reload after an update.
 
 ## Documentation
 

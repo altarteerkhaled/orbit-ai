@@ -3,6 +3,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import type { SyncHookJSONOutput } from '@anthropic-ai/claude-agent-sdk';
 import { type BridgeMessageDraft, browserToolNames } from '@orbit/messaging-protocol';
 import { OrbitError, toErrorDetails } from '@orbit/shared-types';
+import { isWindows } from '@orbit/shared-types/node';
 import type { ApprovalService } from '../approvals/approval-service';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
@@ -74,7 +75,7 @@ export class SourceCodeGuard {
     if (!features.sourceCodeAccess || !features.sourceCodeEditing) {
       throw new OrbitError('FEATURE_DISABLED');
     }
-    if (path.split(sep).some((segment) => protectedDirectories.has(segment))) {
+    if (path.split(sep).some((segment) => protectedDirectories.has(segment.toLowerCase()))) {
       throw new OrbitError('PROJECT_UNAVAILABLE', 'This directory is protected.');
     }
     const requestId = crypto.randomUUID();
@@ -131,12 +132,18 @@ function decision(permissionDecision: 'allow' | 'deny', reason?: string): SyncHo
 export async function resolveWithin(projectDirectory: string, input: ToolInput): Promise<string> {
   const pattern = typeof input['pattern'] === 'string' ? input['pattern'] : '';
   const isGlob = input['file_path'] === undefined && !('output_mode' in input);
-  if (isGlob && (isAbsolute(pattern) || pattern.split('/').includes('..'))) {
+  if (isGlob && (isAbsolute(pattern) || pattern.split(/[\\/]/).includes('..'))) {
+    throw new OrbitError('OUTSIDE_PROJECT');
+  }
+  if (isWindows && isGlob && isAmbiguousWindowsPath(pattern)) {
     throw new OrbitError('OUTSIDE_PROJECT');
   }
   const requested = input['file_path'] ?? input['path'] ?? projectDirectory;
   if (typeof requested !== 'string') {
     throw new OrbitError('PROJECT_UNAVAILABLE');
+  }
+  if (isWindows && isAmbiguousWindowsPath(requested)) {
+    throw new OrbitError('OUTSIDE_PROJECT');
   }
   const root = await realpath(projectDirectory);
   const path = await realpathOfNearestAncestor(resolve(projectDirectory, requested));
@@ -148,6 +155,22 @@ export async function resolveWithin(projectDirectory: string, input: ToolInput):
     throw new OrbitError('SENSITIVE_FIELD', 'This file may contain credentials.');
   }
   return path;
+}
+
+/**
+ * Finds Windows spellings that could reach another file than the one checked: network and device
+ * paths, drive-relative paths, alternate data streams, and names ending in a dot or space.
+ * Must run before the path is resolved, because opening a network path sends the user's credentials.
+ */
+export function isAmbiguousWindowsPath(path: string): boolean {
+  const withoutDrive = path.replace(/^[A-Za-z]:(?=[\\/])/, '');
+  return (
+    /^[\\/]{2}/.test(path) ||
+    withoutDrive.includes(':') ||
+    withoutDrive
+      .split(/[\\/]/)
+      .some((segment) => segment !== '.' && segment !== '..' && /[. ]$/.test(segment))
+  );
 }
 
 async function realpathOfNearestAncestor(path: string): Promise<string> {
