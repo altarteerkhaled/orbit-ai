@@ -1,5 +1,5 @@
-import { assertOriginAllowed, isOriginAllowed } from '@orbit/policy-engine';
-import { OrbitError } from '@orbit/shared-types';
+import { assertOriginAllowed, isOriginAllowed } from '@irtiqa/policy-engine';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import { toMatchPattern } from '../contracts/match-pattern';
 import type { PageStatus } from '../contracts/panel-protocol';
 import type { ConnectionManager } from './connection-manager';
@@ -34,17 +34,17 @@ export class SiteAccess {
   async requireTab(tabId: number): Promise<AccessibleTab> {
     const { policy } = this.connection;
     const tab = await chrome.tabs.get(tabId).catch(() => {
-      throw new OrbitError('TAB_CLOSED');
+      throw new IrtiqaError('TAB_CLOSED');
     });
     if (policy.browser.activeTabOnly && !tab.active) {
-      throw new OrbitError('TAB_NOT_ACTIVE');
+      throw new IrtiqaError('TAB_NOT_ACTIVE');
     }
     if (!tab.url) {
-      throw new OrbitError('ORIGIN_NOT_ALLOWED');
+      throw new IrtiqaError('ORIGIN_NOT_ALLOWED');
     }
     assertOriginAllowed(policy, tab.url);
     if (!(await chrome.permissions.contains({ origins: [toMatchPattern(tab.url)] }))) {
-      throw new OrbitError('SITE_ACCESS_REQUIRED');
+      throw new IrtiqaError('SITE_ACCESS_REQUIRED');
     }
     return { ...tab, id: tabId, url: tab.url };
   }

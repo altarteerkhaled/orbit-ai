@@ -1,5 +1,5 @@
-import { type MessageOf, PendingRequests } from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
+import { type MessageOf, PendingRequests } from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
 import type { Task } from '../sessions/task-registry';
@@ -18,7 +18,7 @@ export class ApprovalService {
     const timeoutMs = this.policy.current.claude.approvalTimeoutSeconds * 1_000;
     const answer = this.pending.wait(approvalKey({ ...task.context, requestId }), {
       timeoutMs,
-      timeoutError: new OrbitError('APPROVAL_EXPIRED'),
+      timeoutError: new IrtiqaError('APPROVAL_EXPIRED'),
       signal: task.signal,
     });
     this.send({
@@ -28,7 +28,7 @@ export class ApprovalService {
       payload: { ...prompt, expiresAt: Date.now() + timeoutMs },
     });
     if (!(await answer)) {
-      throw new OrbitError('APPROVAL_REJECTED');
+      throw new IrtiqaError('APPROVAL_REJECTED');
     }
   }
 

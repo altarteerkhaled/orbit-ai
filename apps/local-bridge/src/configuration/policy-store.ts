@@ -1,5 +1,5 @@
-import { type Configuration, disableFeatures, type FeatureName } from '@orbit/configuration';
-import { OrbitError } from '@orbit/shared-types';
+import { type Configuration, disableFeatures, type FeatureName } from '@irtiqa/configuration';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 export class PolicyStore {
   private administrator?: Configuration;
@@ -7,7 +7,7 @@ export class PolicyStore {
 
   get current(): Configuration {
     if (!this.effective) {
-      throw new OrbitError('INVALID_CONFIGURATION');
+      throw new IrtiqaError('INVALID_CONFIGURATION');
     }
     return this.effective;
   }

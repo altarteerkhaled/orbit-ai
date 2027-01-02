@@ -1,6 +1,6 @@
-import { elementContextSchema } from '@orbit/messaging-protocol';
-import { assertFeature, isOriginAllowed } from '@orbit/policy-engine';
-import { OrbitError } from '@orbit/shared-types';
+import { elementContextSchema } from '@irtiqa/messaging-protocol';
+import { assertFeature, isOriginAllowed } from '@irtiqa/policy-engine';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { ContentEvent } from '../contracts/content-protocol';
 import type { ConnectionManager } from './connection-manager';
 import { injectContentScript, sendToPage } from './content-client';
@@ -27,7 +27,7 @@ export class InspectionController {
     assertFeature(policy, 'elementInspector');
     const page = await this.siteAccess.describeActivePage(panel.windowId);
     if (page.access !== 'allowed' || page.tabId === undefined) {
-      throw new OrbitError(
+      throw new IrtiqaError(
         page.access === 'permissionRequired' ? 'SITE_ACCESS_REQUIRED' : 'ORIGIN_NOT_ALLOWED',
       );
     }

@@ -8,10 +8,10 @@ import {
   query,
   type SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
-import type { AuthenticationMethod } from '@orbit/configuration';
-import { browserToolNames } from '@orbit/messaging-protocol';
-import { isToolEnabled } from '@orbit/policy-engine';
-import { OrbitError } from '@orbit/shared-types';
+import type { AuthenticationMethod } from '@irtiqa/configuration';
+import { browserToolNames } from '@irtiqa/messaging-protocol';
+import { isToolEnabled } from '@irtiqa/policy-engine';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { PolicyStore } from '../configuration/policy-store';
 import { AgentSdkConversation } from './agent-sdk-conversation';
 import type { ClaudeClient, ClaudeConversation, ConversationOptions } from './claude-client';
@@ -20,7 +20,7 @@ import { systemInstructions } from './system-instructions';
 
 const AUTHENTICATION_TIMEOUT_MS = 20_000;
 const MCP_CALL_TIMEOUT_MS = 15 * 60_000;
-const MCP_SERVER_NAME = 'orbit-browser';
+const MCP_SERVER_NAME = 'irtiqa-browser';
 const SENSITIVE_FILE_RULES = [
   'Read(**/.env)',
   'Read(**/.env.*)',
@@ -50,7 +50,7 @@ export class AgentSdkClient implements ClaudeClient {
     try {
       return classifyAuthentication(await probe.accountInfo());
     } catch (error) {
-      throw error instanceof OrbitError ? error : new OrbitError('CLAUDE_FAILED');
+      throw error instanceof IrtiqaError ? error : new IrtiqaError('CLAUDE_FAILED');
     } finally {
       clearTimeout(timer);
       probe.close();
@@ -115,8 +115,8 @@ export class AgentSdkClient implements ClaudeClient {
           command: process.execPath,
           args: [this.runtime.mcpServerScript],
           env: {
-            ORBIT_BRIDGE_SOCKET: conversation.bridgeSocket,
-            ORBIT_BRIDGE_TOKEN: conversation.bridgeToken,
+            IRTIQA_BRIDGE_SOCKET: conversation.bridgeSocket,
+            IRTIQA_BRIDGE_TOKEN: conversation.bridgeToken,
           },
           timeout: MCP_CALL_TIMEOUT_MS,
           alwaysLoad: true,
@@ -147,7 +147,7 @@ export class AgentSdkClient implements ClaudeClient {
     try {
       await access(this.runtime.claudeExecutable, constants.X_OK);
     } catch {
-      throw new OrbitError('CLAUDE_NOT_INSTALLED');
+      throw new IrtiqaError('CLAUDE_NOT_INSTALLED');
     }
   }
 }
@@ -163,7 +163,7 @@ export function classifyAuthentication(account: AccountInfo): AuthenticationMeth
     case undefined:
       break;
     default:
-      throw new OrbitError('CLAUDE_AUTHENTICATION_NOT_APPROVED');
+      throw new IrtiqaError('CLAUDE_AUTHENTICATION_NOT_APPROVED');
   }
   if (isPresent(account.apiKeySource)) {
     return 'apiKey';
@@ -171,7 +171,7 @@ export function classifyAuthentication(account: AccountInfo): AuthenticationMeth
   if (account.subscriptionType || isPresent(account.tokenSource)) {
     return 'claudeSubscription';
   }
-  throw new OrbitError('CLAUDE_NOT_AUTHENTICATED');
+  throw new IrtiqaError('CLAUDE_NOT_AUTHENTICATED');
 }
 
 function isPresent(source: string | undefined): boolean {

@@ -1,4 +1,4 @@
-import { type BrowserAction, browserTools, type PageTarget } from '@orbit/messaging-protocol';
+import { type BrowserAction, browserTools, type PageTarget } from '@irtiqa/messaging-protocol';
 
 interface ActionDescription {
   action: string;

@@ -1,4 +1,4 @@
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 export class Task {
   readonly id: string;
@@ -16,7 +16,7 @@ export class Task {
   ) {
     this.id = id;
     this.timer = setTimeout(
-      () => this.cancel(new OrbitError('TIMEOUT', 'The task reached its time limit.')),
+      () => this.cancel(new IrtiqaError('TIMEOUT', 'The task reached its time limit.')),
       timeoutSeconds * 1_000,
     );
   }
@@ -37,7 +37,7 @@ export class Task {
     this.autoModeRequested = true;
   }
 
-  cancel(reason: OrbitError = new OrbitError('TASK_CANCELLED')): void {
+  cancel(reason: IrtiqaError = new IrtiqaError('TASK_CANCELLED')): void {
     clearTimeout(this.timer);
     this.controller.abort(reason);
   }
@@ -48,7 +48,7 @@ export class Task {
 
   countAction(limit: number): void {
     if (this.hasReached(limit)) {
-      throw new OrbitError('ACTION_LIMIT_REACHED');
+      throw new IrtiqaError('ACTION_LIMIT_REACHED');
     }
     this.actionCount += 1;
   }
@@ -64,7 +64,7 @@ export class Task {
 
   private assertActive(): void {
     if (this.signal.aborted) {
-      throw new OrbitError('TASK_CANCELLED');
+      throw new IrtiqaError('TASK_CANCELLED');
     }
   }
 }
@@ -75,7 +75,7 @@ export class TaskRegistry {
   start(task: Task): Task {
     if (this.tasksBySession.has(task.sessionId)) {
       task.cancel();
-      throw new OrbitError('TASK_BUSY');
+      throw new IrtiqaError('TASK_BUSY');
     }
     this.tasksBySession.set(task.sessionId, task);
     return task;

@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Icon } from './icon';
 
 @Component({
-  selector: 'orbit-security-warning',
+  selector: 'irtiqa-security-warning',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'alert' },
   template: `
-    <orbit-icon name="shield" />
+    <irtiqa-icon name="shield" />
     <div>
       <strong>This page may be trying to instruct the assistant</strong>
       <blockquote>{{ excerpt() }}</blockquote>
@@ -27,7 +27,7 @@ import { Icon } from './icon';
       background: color-mix(in srgb, var(--warning) 9%, var(--surface));
       font-size: 13px;
     }
-    orbit-icon {
+    irtiqa-icon {
       color: var(--warning);
     }
     strong {

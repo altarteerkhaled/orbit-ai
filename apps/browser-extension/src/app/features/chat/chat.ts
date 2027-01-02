@@ -7,18 +7,18 @@ import { EmptyState } from './empty-state';
 import { MessageList } from './message-list';
 
 @Component({
-  selector: 'orbit-chat',
+  selector: 'irtiqa-chat',
   imports: [Composer, EmptyState, MessageList, PageBar, ProjectBar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <orbit-page-bar />
-    <orbit-project-bar />
+    <irtiqa-page-bar />
+    <irtiqa-project-bar />
     @if (conversation.items().length) {
-      <orbit-message-list />
+      <irtiqa-message-list />
     } @else {
-      <orbit-empty-state />
+      <irtiqa-empty-state />
     }
-    <orbit-composer />
+    <irtiqa-composer />
   `,
   styles: `
     :host {

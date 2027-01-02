@@ -1,9 +1,9 @@
 import { realpath } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { SyncHookJSONOutput } from '@anthropic-ai/claude-agent-sdk';
-import { type BridgeMessageDraft, browserToolNames } from '@orbit/messaging-protocol';
-import { OrbitError, toErrorDetails } from '@orbit/shared-types';
-import { isWindows } from '@orbit/shared-types/node';
+import { type BridgeMessageDraft, browserToolNames } from '@irtiqa/messaging-protocol';
+import { IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
+import { isWindows } from '@irtiqa/shared-types/node';
 import type { ApprovalService } from '../approvals/approval-service';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
@@ -43,7 +43,7 @@ export class SourceCodeGuard {
     try {
       const task = currentTask();
       if (!project || !task || !(readTools.has(tool) || writeTools.has(tool))) {
-        throw new OrbitError('FEATURE_DISABLED');
+        throw new IrtiqaError('FEATURE_DISABLED');
       }
       const path = await resolveWithin(project.directory, input as ToolInput);
       if (writeTools.has(tool)) {
@@ -73,10 +73,10 @@ export class SourceCodeGuard {
   ): Promise<void> {
     const { features, approvals } = this.policy.current;
     if (!features.sourceCodeAccess || !features.sourceCodeEditing) {
-      throw new OrbitError('FEATURE_DISABLED');
+      throw new IrtiqaError('FEATURE_DISABLED');
     }
     if (path.split(sep).some((segment) => protectedDirectories.has(segment.toLowerCase()))) {
-      throw new OrbitError('PROJECT_UNAVAILABLE', 'This directory is protected.');
+      throw new IrtiqaError('PROJECT_UNAVAILABLE', 'This directory is protected.');
     }
     const requestId = crypto.randomUUID();
     const report = (status: ActivityStatus, error?: unknown) =>
@@ -116,7 +116,7 @@ export class SourceCodeGuard {
 }
 
 function isBrowserTool(tool: string): boolean {
-  return browserToolNames.some((name) => tool === `mcp__orbit-browser__${name}`);
+  return browserToolNames.some((name) => tool === `mcp__irtiqa-browser__${name}`);
 }
 
 function decision(permissionDecision: 'allow' | 'deny', reason?: string): SyncHookJSONOutput {
@@ -133,26 +133,26 @@ export async function resolveWithin(projectDirectory: string, input: ToolInput):
   const pattern = typeof input['pattern'] === 'string' ? input['pattern'] : '';
   const isGlob = input['file_path'] === undefined && !('output_mode' in input);
   if (isGlob && (isAbsolute(pattern) || pattern.split(/[\\/]/).includes('..'))) {
-    throw new OrbitError('OUTSIDE_PROJECT');
+    throw new IrtiqaError('OUTSIDE_PROJECT');
   }
   if (isWindows && isGlob && isAmbiguousWindowsPath(pattern)) {
-    throw new OrbitError('OUTSIDE_PROJECT');
+    throw new IrtiqaError('OUTSIDE_PROJECT');
   }
   const requested = input['file_path'] ?? input['path'] ?? projectDirectory;
   if (typeof requested !== 'string') {
-    throw new OrbitError('PROJECT_UNAVAILABLE');
+    throw new IrtiqaError('PROJECT_UNAVAILABLE');
   }
   if (isWindows && isAmbiguousWindowsPath(requested)) {
-    throw new OrbitError('OUTSIDE_PROJECT');
+    throw new IrtiqaError('OUTSIDE_PROJECT');
   }
   const root = await realpath(projectDirectory);
   const path = await realpathOfNearestAncestor(resolve(projectDirectory, requested));
   const fromRoot = relative(root, path);
   if (fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
-    throw new OrbitError('OUTSIDE_PROJECT');
+    throw new IrtiqaError('OUTSIDE_PROJECT');
   }
   if (sensitiveFile.test(basename(path))) {
-    throw new OrbitError('SENSITIVE_FIELD', 'This file may contain credentials.');
+    throw new IrtiqaError('SENSITIVE_FIELD', 'This file may contain credentials.');
   }
   return path;
 }

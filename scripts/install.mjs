@@ -13,11 +13,13 @@ import {
   isWindows,
   NATIVE_HOST,
   nativeHostManifests,
+  previous,
   registryKeys,
   root,
   systemTool,
   windowsHostManifest,
 } from './paths.mjs';
+import { removeBridge } from './remove-bridge.mjs';
 
 if (Number(process.versions.node.split('.')[0]) < 20) {
   fail('Node.js 20.19 or newer is required.');
@@ -26,9 +28,9 @@ if (!existsSync(join(bridgeOutput, 'bridge.mjs'))) {
   fail('The bridge is not built. Run "npm run build" first.');
 }
 
-const id = process.env.ORBIT_EXTENSION_ID ?? (await extensionId());
-const claude = process.env.ORBIT_CLAUDE_PATH ?? findClaude();
-const launcher = join(installDirectory, isWindows ? 'orbit-bridge.bat' : 'orbit-bridge');
+const id = process.env.IRTIQA_EXTENSION_ID ?? (await extensionId());
+const claude = process.env.IRTIQA_CLAUDE_PATH ?? findClaude();
+const launcher = join(installDirectory, isWindows ? 'irtiqa-bridge.bat' : 'irtiqa-bridge');
 
 await mkdir(installDirectory, { recursive: true, mode: 0o700 });
 await cp(bridgeOutput, installDirectory, { recursive: true });
@@ -46,18 +48,26 @@ await chmod(launcher, 0o700);
 
 const hostManifest = {
   name: NATIVE_HOST,
-  description: 'Orbit AI local bridge',
+  description: 'IRTIQA local bridge',
   path: launcher,
   type: 'stdio',
   allowed_origins: [`chrome-extension://${id}/`],
 };
 const registered = isWindows ? await registerOnWindows() : await registerOnLinux();
 
-if (!existsSync(developmentConfig) && !existsSync(administratorConfig)) {
+const administered = [administratorConfig, previous.administratorConfig].some(existsSync);
+if (!existsSync(developmentConfig) && !administered) {
   await mkdir(dirname(developmentConfig), { recursive: true, mode: 0o700 });
-  await copyFile(join(root, 'config/development.config.json'), developmentConfig);
+  await copyFile(
+    existsSync(previous.developmentConfig)
+      ? previous.developmentConfig
+      : join(root, 'config/development.config.json'),
+    developmentConfig,
+  );
   await chmod(developmentConfig, 0o600);
 }
+
+await removeBridge(previous.host, previous.installDirectory);
 
 console.log(`Bridge installed in ${installDirectory}`);
 console.log(`Extension ID: ${id}`);

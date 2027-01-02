@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzQ6VdW1d5ziEkSWLsAag+SFVKVf6Qw9rDDav9tISAA7wkV76+7CjsqU12sY3mAzB6aIyf08t0XStc4DudVa2cX4jaOrL9B1XOgWqYVlUnDJveZfvPCo4UTqulnssQTSuxkFPzg4BsVusyNDcx0ofilZRPArzOI5dsMkaTcLFAekYEqlXnQTOfNTvKlvI8if9Nt3ml7pBo3VLlZIEP2wK/WzW5/ydPsGYi1wg9G1U7h6mX/ZB/gY4jMybmBVJ+/VRYzOCqNfUvd4HBKgWY0EgweLZPMST7Hy1vrrLk8n84SK/dfUQ02K1TRXnbGvvmmIZAaFGRyd5C6sCK/QKlkrZDwIDAQAB",
-  "name": "Orbit AI",
+  "name": "IRTIQA",
   "description": "Company-controlled AI assistant for approved websites, powered by Claude.",
   "version": "0.4.1",
   "minimum_chrome_version": "120",
@@ -20,7 +20,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Open Orbit AI"
+    "default_title": "Open IRTIQA"
   },
   "side_panel": {
     "default_path": "index.html"

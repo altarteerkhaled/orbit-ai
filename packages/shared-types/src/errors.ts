@@ -135,18 +135,18 @@ export interface ErrorDetails {
   message: string;
 }
 
-export class OrbitError extends Error {
+export class IrtiqaError extends Error {
   constructor(
     readonly code: ErrorCode,
     message: string = errorCatalog[code].message,
   ) {
     super(message);
-    this.name = 'OrbitError';
+    this.name = 'IrtiqaError';
   }
 }
 
 export function toErrorDetails(error: unknown): ErrorDetails {
-  if (error instanceof OrbitError) {
+  if (error instanceof IrtiqaError) {
     return { code: error.code, message: error.message };
   }
   return { code: 'INTERNAL_ERROR', message: errorCatalog.INTERNAL_ERROR.message };

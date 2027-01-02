@@ -1,6 +1,6 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { isProjectAllowed, matchesOriginPattern } from '@orbit/configuration';
-import type { Project } from '@orbit/messaging-protocol';
+import { isProjectAllowed, matchesOriginPattern } from '@irtiqa/configuration';
+import type { Project } from '@irtiqa/messaging-protocol';
 import { ExtensionGateway } from '../../core/extension-gateway';
 import { PreferencesStore } from '../../core/preferences-store';
 

@@ -4,16 +4,16 @@ export function launcherScript({ windows, extensionId, claude, node, bridge }) {
     return [
       '@echo off',
       'chcp 65001 >nul <nul',
-      `set "ORBIT_EXTENSION_ID=${escapeBatch(extensionId)}"`,
-      `set "ORBIT_CLAUDE_PATH=${escapeBatch(claude)}"`,
+      `set "IRTIQA_EXTENSION_ID=${escapeBatch(extensionId)}"`,
+      `set "IRTIQA_CLAUDE_PATH=${escapeBatch(claude)}"`,
       `"${escapeBatch(node)}" "${escapeBatch(bridge)}" %* & exit /b`,
       '',
     ].join('\r\n');
   }
   return [
     '#!/bin/sh',
-    `export ORBIT_EXTENSION_ID=${quoteShell(extensionId)}`,
-    `export ORBIT_CLAUDE_PATH=${quoteShell(claude)}`,
+    `export IRTIQA_EXTENSION_ID=${quoteShell(extensionId)}`,
+    `export IRTIQA_CLAUDE_PATH=${quoteShell(claude)}`,
     `exec ${quoteShell(node)} ${quoteShell(bridge)} "$@"`,
     '',
   ].join('\n');

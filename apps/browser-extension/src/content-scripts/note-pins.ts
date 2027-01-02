@@ -1,4 +1,4 @@
-import { MAX_NOTE_LENGTH } from '@orbit/messaging-protocol';
+import { MAX_NOTE_LENGTH } from '@irtiqa/messaging-protocol';
 import type { NotePin } from '../contracts/content-protocol';
 import { elementFor } from './element-registry';
 import { NoteEditor } from './note-editor';

@@ -1,5 +1,5 @@
-import type { Configuration } from '@orbit/configuration';
-import type { Project } from '@orbit/messaging-protocol';
+import type { Configuration } from '@irtiqa/configuration';
+import type { Project } from '@irtiqa/messaging-protocol';
 
 export function systemInstructions(
   { application, features }: Configuration,

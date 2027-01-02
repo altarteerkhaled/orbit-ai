@@ -1,4 +1,4 @@
-import type { ElementNote, MessageOf } from '@orbit/messaging-protocol';
+import type { ElementNote, MessageOf } from '@irtiqa/messaging-protocol';
 
 type ChatPayload = MessageOf<'CHAT_REQUEST'>['payload'];
 

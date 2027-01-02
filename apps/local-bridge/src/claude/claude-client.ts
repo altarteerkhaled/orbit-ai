@@ -1,5 +1,5 @@
-import type { AuthenticationMethod } from '@orbit/configuration';
-import type { Project } from '@orbit/messaging-protocol';
+import type { AuthenticationMethod } from '@irtiqa/configuration';
+import type { Project } from '@irtiqa/messaging-protocol';
 import type { Task } from '../sessions/task-registry';
 
 export interface ConversationOptions {

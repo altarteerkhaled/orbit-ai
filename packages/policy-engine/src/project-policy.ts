@@ -1,11 +1,11 @@
-import { type Configuration, isProjectAllowed } from '@orbit/configuration';
-import { OrbitError } from '@orbit/shared-types';
+import { type Configuration, isProjectAllowed } from '@irtiqa/configuration';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 export function assertProjectAllowed(configuration: Configuration, directory: string): void {
   if (!configuration.features.sourceCodeAccess) {
-    throw new OrbitError('FEATURE_DISABLED');
+    throw new IrtiqaError('FEATURE_DISABLED');
   }
   if (!isProjectAllowed(configuration, directory)) {
-    throw new OrbitError('PROJECT_UNAVAILABLE');
+    throw new IrtiqaError('PROJECT_UNAVAILABLE');
   }
 }

@@ -1,6 +1,6 @@
-import type { MessageOf, Project } from '@orbit/messaging-protocol';
-import { assertAutoModeAllowed, assertFeature, assertOriginAllowed } from '@orbit/policy-engine';
-import { OrbitError, toErrorDetails } from '@orbit/shared-types';
+import type { MessageOf, Project } from '@irtiqa/messaging-protocol';
+import { assertAutoModeAllowed, assertFeature, assertOriginAllowed } from '@irtiqa/policy-engine';
+import { IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
 import type { ClaudeClient, ClaudeConversation } from '../claude/claude-client';
 import { composePrompt } from '../claude/compose-prompt';
 import type { PolicyStore } from '../configuration/policy-store';
@@ -119,14 +119,14 @@ export class ChatService {
     const existing = this.sessions.get(sessionId);
     if (existing && !existing.conversation.closed) {
       if (project?.directory !== existing.project?.directory) {
-        throw new OrbitError('PROJECT_CHANGED');
+        throw new IrtiqaError('PROJECT_CHANGED');
       }
       return existing;
     }
 
     const persist = this.policy.current.privacy.persistConversations;
     if (payload.continues && !persist) {
-      throw new OrbitError('SESSION_EXPIRED');
+      throw new IrtiqaError('SESSION_EXPIRED');
     }
     const token = crypto.randomUUID();
     const session: Session = {

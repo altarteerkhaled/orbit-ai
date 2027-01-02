@@ -1,5 +1,5 @@
-import type { ExtensionMessageDraft, MessageOf } from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
+import type { ExtensionMessageDraft, MessageOf } from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 type ApprovalResponse = Extract<ExtensionMessageDraft, { type: 'APPROVAL_RESPONSE' }>;
 
@@ -39,7 +39,7 @@ export class TaskAuthorizations {
   tabFor(taskId: string): number {
     const tabId = this.findTab(taskId);
     if (tabId === undefined) {
-      throw new OrbitError('TASK_NOT_AUTHORIZED', 'No approved page was open when this task started.');
+      throw new IrtiqaError('TASK_NOT_AUTHORIZED', 'No approved page was open when this task started.');
     }
     return tabId;
   }
@@ -82,10 +82,10 @@ export class TaskAuthorizations {
     const approval = this.approved.get(requestId);
     this.approved.delete(requestId);
     if (approval?.taskId !== taskId) {
-      throw new OrbitError('APPROVAL_REQUIRED');
+      throw new IrtiqaError('APPROVAL_REQUIRED');
     }
     if (approval.expiresAt <= Date.now()) {
-      throw new OrbitError('APPROVAL_EXPIRED');
+      throw new IrtiqaError('APPROVAL_EXPIRED');
     }
   }
 

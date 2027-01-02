@@ -1,5 +1,5 @@
-import { assertAutoModeAllowed, assertProjectAllowed, isOriginAllowed } from '@orbit/policy-engine';
-import { captureResult, toErrorDetails } from '@orbit/shared-types';
+import { assertAutoModeAllowed, assertProjectAllowed, isOriginAllowed } from '@irtiqa/policy-engine';
+import { captureResult, toErrorDetails } from '@irtiqa/shared-types';
 import type { ContentEvent } from '../contracts/content-protocol';
 import { PREFERENCES_KEY, type PanelCommand } from '../contracts/panel-protocol';
 import { BrowserExecutor } from './browser-executor';

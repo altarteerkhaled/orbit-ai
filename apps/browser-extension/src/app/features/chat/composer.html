@@ -1,10 +1,10 @@
 @if (gateway.inspectionError(); as error) {
-  <orbit-error-notice [error]="error" />
+  <irtiqa-error-notice [error]="error" />
 }
 @if (notebook.selections().length) {
   <section>
     <h2>Selected components</h2>
-    <orbit-note-list
+    <irtiqa-note-list
       [notes]="notebook.selections()"
       [editable]="true"
       (removed)="notebook.remove($event)"
@@ -43,7 +43,7 @@
         [disabled]="!canInspect()"
         (click)="toggleInspection()"
       >
-        <orbit-icon name="cursor" [size]="16" />
+        <irtiqa-icon name="cursor" [size]="16" />
         {{ gateway.inspecting() ? 'Cancel selection' : 'Select element' }}
       </button>
     }
@@ -57,13 +57,13 @@
         [disabled]="conversation.running()"
         (click)="conversation.autoMode.set(!conversation.autoMode())"
       >
-        <orbit-icon name="auto" [size]="16" />
+        <irtiqa-icon name="auto" [size]="16" />
         Auto {{ conversation.autoMode() ? 'on' : 'off' }}
       </button>
     }
     @if (conversation.running()) {
       <button type="button" class="submit stop" aria-label="Stop" (click)="conversation.stop()">
-        <orbit-icon name="stop" />
+        <irtiqa-icon name="stop" />
       </button>
     } @else {
       <button
@@ -72,7 +72,7 @@
         aria-label="Send"
         [disabled]="!canSubmit()"
       >
-        <orbit-icon name="send" />
+        <irtiqa-icon name="send" />
       </button>
     }
   </div>

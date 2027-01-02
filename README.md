@@ -1,11 +1,11 @@
-# Orbit AI
+# IRTIQA
 
 A company-controlled Chrome side panel that connects approved websites to Claude Code running on the employee's computer.
 
 - Chat with streaming replies
 - Select any element on a page and ask Claude about it or change it
 - Select several elements, write notes on them in the page and send them together
-- See Orbit AI work on the page, with its own cursor and a Stop button
+- See IRTIQA work on the page, with its own cursor and a Stop button
 - Tie each conversation to one project or clone, with its Git branch in view
 - Reopen the last three chats
 - Optional auto mode, available only when company policy allows it
@@ -29,12 +29,12 @@ npm run bridge:install
 npm run demo
 ```
 
-Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and select the Orbit AI icon. Windows support is new and not yet tested on a real Windows computer. See [Set up and update](SETUP.md) for the full steps and how to reload after an update.
+Load `dist/extension` as an unpacked extension, open <http://localhost:4200> and select the IRTIQA icon. Windows support is new and not yet tested on a real Windows computer. See [Set up and update](SETUP.md) for the full steps and how to reload after an update.
 
 ## Documentation
 
 - [Set up and update](SETUP.md)
-- [Full documentation (PDF)](docs/Orbit-AI-Overview.pdf): features, architecture, security, settings and installation
+- [Full documentation (PDF)](docs/IRTIQA-Overview.pdf): features, architecture, security, settings and installation
 
 ## Commands
 

@@ -1,5 +1,5 @@
-import { applyManagedConfiguration, defaultConfiguration } from '@orbit/configuration';
-import type { BrowserAction, PageTarget } from '@orbit/messaging-protocol';
+import { applyManagedConfiguration, defaultConfiguration } from '@irtiqa/configuration';
+import type { BrowserAction, PageTarget } from '@irtiqa/messaging-protocol';
 import { describe, expect, it } from 'vitest';
 import {
   assertProjectAllowed,

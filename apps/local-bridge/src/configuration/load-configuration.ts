@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { open, readFile, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -7,9 +8,9 @@ import {
   defaultConfiguration,
   expandHome,
   managedConfigurationSchema,
-} from '@orbit/configuration';
-import { OrbitError, type PolicySource } from '@orbit/shared-types';
-import { isWindows } from '@orbit/shared-types/node';
+} from '@irtiqa/configuration';
+import { IrtiqaError, type PolicySource } from '@irtiqa/shared-types';
+import { isWindows } from '@irtiqa/shared-types/node';
 
 const WRITABLE_BY_OTHERS = 0o022;
 
@@ -24,11 +25,20 @@ export interface LoadedConfiguration {
 }
 
 export const configurationPaths: ConfigurationPaths = {
-  administrator: isWindows
-    ? join(process.env['ProgramW6432'] ?? 'C:\\Program Files', 'orbit-ai', 'config.json')
-    : '/etc/orbit-ai/config.json',
-  development: join(homedir(), '.config/orbit-ai/config.json'),
+  administrator: administratorPath(administratorFile('irtiqa'), administratorFile('orbit-ai')),
+  development: join(homedir(), '.config/irtiqa/config.json'),
 };
+
+function administratorFile(folder: string): string {
+  return isWindows
+    ? join(process.env['ProgramW6432'] ?? 'C:\\Program Files', folder, 'config.json')
+    : `/etc/${folder}/config.json`;
+}
+
+/** A company file deployed before the product was renamed must stay in force. */
+export function administratorPath(current: string, previous: string): string {
+  return !existsSync(current) && existsSync(previous) ? previous : current;
+}
 
 export async function loadConfiguration(
   paths: ConfigurationPaths = configurationPaths,
@@ -41,7 +51,7 @@ export async function loadConfiguration(
     }
     return { configuration: await read(paths.development), source: 'development' };
   } catch {
-    throw new OrbitError('INVALID_CONFIGURATION');
+    throw new IrtiqaError('INVALID_CONFIGURATION');
   }
 }
 
@@ -63,7 +73,7 @@ async function assertProtected(path: string, ownerUid: number): Promise<void> {
   }
   const { uid, mode } = await stat(path);
   if (uid !== ownerUid || (mode & WRITABLE_BY_OTHERS) !== 0) {
-    throw new OrbitError('INVALID_CONFIGURATION');
+    throw new IrtiqaError('INVALID_CONFIGURATION');
   }
 }
 
@@ -77,7 +87,7 @@ export async function assertNotWritable(path: string): Promise<void> {
     }
     throw error;
   }
-  throw new OrbitError('INVALID_CONFIGURATION');
+  throw new IrtiqaError('INVALID_CONFIGURATION');
 }
 
 async function read(path: string): Promise<Configuration> {

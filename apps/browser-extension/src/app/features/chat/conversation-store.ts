@@ -4,8 +4,8 @@ import type {
   ElementNote,
   MessageOf,
   Project,
-} from '@orbit/messaging-protocol';
-import { OrbitError, toErrorDetails } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
 import { ExtensionGateway } from '../../core/extension-gateway';
 import { ProjectStore } from '../projects/project-store';
 import { ConversationHistory, type SavedConversation } from './conversation-history';
@@ -214,7 +214,7 @@ export class ConversationStore {
       this.append({
         kind: 'error',
         id: `${taskId}-disconnected`,
-        error: toErrorDetails(new OrbitError('BRIDGE_DISCONNECTED')),
+        error: toErrorDetails(new IrtiqaError('BRIDGE_DISCONNECTED')),
       });
     }
   }

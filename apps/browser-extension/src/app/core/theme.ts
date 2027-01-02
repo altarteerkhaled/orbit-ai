@@ -1,5 +1,5 @@
 import { DOCUMENT, effect, inject } from '@angular/core';
-import { defaultConfiguration } from '@orbit/configuration';
+import { defaultConfiguration } from '@irtiqa/configuration';
 import { ExtensionGateway } from './extension-gateway';
 import { PreferencesStore } from './preferences-store';
 

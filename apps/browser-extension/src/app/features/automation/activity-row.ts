@@ -10,20 +10,20 @@ const statusLabels: Record<Activity['status'], string> = {
 };
 
 @Component({
-  selector: 'orbit-activity-row',
+  selector: 'irtiqa-activity-row',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.data-status]': 'activity().status' },
   template: `
     @switch (activity().status) {
       @case ('succeeded') {
-        <orbit-icon name="check" [size]="15" />
+        <irtiqa-icon name="check" [size]="15" />
       }
       @case ('failed') {
-        <orbit-icon name="close" [size]="15" />
+        <irtiqa-icon name="close" [size]="15" />
       }
       @case ('awaitingApproval') {
-        <orbit-icon name="shield" [size]="15" />
+        <irtiqa-icon name="shield" [size]="15" />
       }
       @default {
         <span class="spinner"></span>
@@ -45,17 +45,17 @@ const statusLabels: Record<Activity['status'], string> = {
       background: var(--surface-muted);
       font-size: 13px;
     }
-    orbit-icon,
+    irtiqa-icon,
     .spinner {
       margin-top: 3px;
     }
-    :host([data-status='succeeded']) orbit-icon {
+    :host([data-status='succeeded']) irtiqa-icon {
       color: var(--success);
     }
-    :host([data-status='failed']) orbit-icon {
+    :host([data-status='failed']) irtiqa-icon {
       color: var(--primary);
     }
-    :host([data-status='awaitingApproval']) orbit-icon {
+    :host([data-status='awaitingApproval']) irtiqa-icon {
       color: var(--warning);
     }
     .summary {

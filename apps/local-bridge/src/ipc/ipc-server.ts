@@ -5,14 +5,14 @@ import {
   type IpcResponse,
   ipcRequestSchema,
   MAX_IPC_LINE_LENGTH,
-} from '@orbit/messaging-protocol';
-import { captureResult } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { captureResult } from '@irtiqa/shared-types';
 import {
   bridgeSocketPath,
   endpointFile,
   isWindows,
   runtimeDirectory,
-} from '@orbit/shared-types/node';
+} from '@irtiqa/shared-types/node';
 
 export interface ToolCall {
   token: string;

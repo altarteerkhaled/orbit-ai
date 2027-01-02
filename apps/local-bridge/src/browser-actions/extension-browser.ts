@@ -3,8 +3,8 @@ import {
   type MessageOf,
   type PageTarget,
   PendingRequests,
-} from '@orbit/messaging-protocol';
-import { OrbitError, type Result } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { IrtiqaError, type Result } from '@irtiqa/shared-types';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
 import type { Task } from '../sessions/task-registry';
@@ -65,7 +65,7 @@ export class ExtensionBrowser {
 
 function unwrap<T>(result: Result<T>): T {
   if (!result.ok) {
-    throw new OrbitError(result.error.code, result.error.message);
+    throw new IrtiqaError(result.error.code, result.error.message);
   }
   return result.value;
 }

@@ -3,7 +3,7 @@ import {
   disableFeatures,
   expandHome,
   mostRestrictive,
-} from '@orbit/configuration';
+} from '@irtiqa/configuration';
 import {
   type BridgeMessage,
   bridgeMessageSchema,
@@ -12,15 +12,15 @@ import {
   MessageDeduplicator,
   type MessageOf,
   PROTOCOL_VERSION,
-} from '@orbit/messaging-protocol';
-import { type ErrorCode, OrbitError, toErrorDetails } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { type ErrorCode, IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
 import type { ConnectionSnapshot } from '../contracts/panel-protocol';
 import { loadManagedConfiguration } from './managed-configuration';
 import type { PanelHub } from './panel-hub';
 import { loadPreferences } from './preferences';
 import type { TaskAuthorizations } from './task-authorizations';
 
-const NATIVE_HOST = 'com.orbit_ai.bridge';
+const NATIVE_HOST = 'com.irtiqa.bridge';
 const HANDSHAKE_TIMEOUT_MS = 30_000;
 const RECONNECT_DELAYS_MS = [1_000, 3_000, 10_000];
 
@@ -47,7 +47,7 @@ export class ConnectionManager {
 
   get policy(): Configuration {
     if (this.snapshot.state !== 'connected' || !this.snapshot.policy) {
-      throw new OrbitError('BRIDGE_DISCONNECTED');
+      throw new IrtiqaError('BRIDGE_DISCONNECTED');
     }
     return this.snapshot.policy;
   }
@@ -74,7 +74,7 @@ export class ConnectionManager {
 
   send(draft: ExtensionMessageDraft): void {
     if (!this.port) {
-      throw new OrbitError('BRIDGE_DISCONNECTED');
+      throw new IrtiqaError('BRIDGE_DISCONNECTED');
     }
     this.port.postMessage(createMessage(draft));
   }
@@ -187,7 +187,7 @@ export class ConnectionManager {
     this.update({
       state: 'disconnected',
       error: toErrorDetails(
-        new OrbitError(missing ? 'BRIDGE_NOT_INSTALLED' : 'BRIDGE_DISCONNECTED'),
+        new IrtiqaError(missing ? 'BRIDGE_NOT_INSTALLED' : 'BRIDGE_DISCONNECTED'),
       ),
       policy: undefined,
     });
@@ -202,7 +202,7 @@ export class ConnectionManager {
     const { port } = this;
     this.release();
     port?.disconnect();
-    this.update({ state: 'error', error: toErrorDetails(new OrbitError(code)), policy: undefined });
+    this.update({ state: 'error', error: toErrorDetails(new IrtiqaError(code)), policy: undefined });
   }
 
   private release(): void {

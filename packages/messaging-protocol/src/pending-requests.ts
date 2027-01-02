@@ -1,8 +1,8 @@
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 interface WaitOptions {
   timeoutMs: number;
-  timeoutError?: OrbitError;
+  timeoutError?: IrtiqaError;
   signal?: AbortSignal;
 }
 
@@ -19,7 +19,7 @@ export class PendingRequests<T> {
       };
       const onAbort = () => finish(() => reject(cancellationReason(signal)));
       const timer = setTimeout(
-        () => finish(() => reject(timeoutError ?? new OrbitError('TIMEOUT'))),
+        () => finish(() => reject(timeoutError ?? new IrtiqaError('TIMEOUT'))),
         timeoutMs,
       );
       this.settlers.set(id, (value) => finish(() => resolve(value)));
@@ -37,6 +37,6 @@ export class PendingRequests<T> {
   }
 }
 
-function cancellationReason(signal?: AbortSignal): OrbitError {
-  return signal?.reason instanceof OrbitError ? signal.reason : new OrbitError('TASK_CANCELLED');
+function cancellationReason(signal?: AbortSignal): IrtiqaError {
+  return signal?.reason instanceof IrtiqaError ? signal.reason : new IrtiqaError('TASK_CANCELLED');
 }

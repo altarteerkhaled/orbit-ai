@@ -1,4 +1,4 @@
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 const refs = new WeakMap<Element, string>();
 const elements = new Map<string, WeakRef<Element>>();
@@ -19,7 +19,7 @@ export function elementFor(ref: string): Element {
   const element = elements.get(ref)?.deref();
   if (!element?.isConnected) {
     elements.delete(ref);
-    throw new OrbitError('ELEMENT_NOT_FOUND');
+    throw new IrtiqaError('ELEMENT_NOT_FOUND');
   }
   return element;
 }

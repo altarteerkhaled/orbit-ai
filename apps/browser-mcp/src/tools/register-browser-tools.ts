@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-import { browserToolNames, browserTools } from '@orbit/messaging-protocol';
-import { errorCatalog, toErrorDetails } from '@orbit/shared-types';
+import { browserToolNames, browserTools } from '@irtiqa/messaging-protocol';
+import { errorCatalog, toErrorDetails } from '@irtiqa/shared-types';
 import type { BridgeClient } from '../transport/bridge-client';
 
 export function registerBrowserTools(server: McpServer, bridge: BridgeClient): void {

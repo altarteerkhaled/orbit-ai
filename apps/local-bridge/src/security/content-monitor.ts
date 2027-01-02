@@ -1,4 +1,4 @@
-import { findSuspiciousInstruction, textIn } from '@orbit/policy-engine';
+import { findSuspiciousInstruction, textIn } from '@irtiqa/policy-engine';
 import type { SendToExtension } from '../native-messaging/native-channel';
 import type { Task } from '../sessions/task-registry';
 

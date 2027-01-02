@@ -1,4 +1,4 @@
-import { captureResult } from '@orbit/shared-types';
+import { captureResult } from '@irtiqa/shared-types';
 import type { ContentCommand, ContentEvent } from '../contracts/content-protocol';
 import { ActivityOverlay } from './activity-overlay';
 import { ElementInspector } from './element-inspector';
@@ -7,11 +7,11 @@ import { NotePins } from './note-pins';
 import { describeTarget, performAction } from './page-actions';
 
 declare global {
-  var orbitContentScriptLoaded: boolean | undefined;
+  var irtiqaContentScriptLoaded: boolean | undefined;
 }
 
-if (!globalThis.orbitContentScriptLoaded) {
-  globalThis.orbitContentScriptLoaded = true;
+if (!globalThis.irtiqaContentScriptLoaded) {
+  globalThis.irtiqaContentScriptLoaded = true;
   const notify = (event: ContentEvent) => void chrome.runtime.sendMessage(event);
   const inspector = new ElementInspector(notify);
   const overlay = new ActivityOverlay(() => notify({ type: 'stopRequested' }));

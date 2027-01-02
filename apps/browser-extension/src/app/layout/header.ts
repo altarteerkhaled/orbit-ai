@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, model } from '@angular/core';
-import { defaultConfiguration } from '@orbit/configuration';
+import { defaultConfiguration } from '@irtiqa/configuration';
 import { ExtensionGateway } from '../core/extension-gateway';
 import { ConversationStore } from '../features/chat/conversation-store';
 import { ConnectionBadge } from '../features/connection/connection-badge';
@@ -7,14 +7,14 @@ import { Icon } from '../shared/icon';
 import { Logo } from '../shared/logo';
 
 @Component({
-  selector: 'orbit-header',
+  selector: 'irtiqa-header',
   imports: [ConnectionBadge, Icon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <orbit-logo [size]="32" />
+    <irtiqa-logo [size]="32" />
     <div class="identity">
       <strong>{{ name() }}</strong>
-      <orbit-connection-badge />
+      <irtiqa-connection-badge />
     </div>
     @if (settingsOpen()) {
       <button
@@ -24,7 +24,7 @@ import { Logo } from '../shared/logo';
         title="Back to conversation"
         (click)="settingsOpen.set(false)"
       >
-        <orbit-icon name="back" />
+        <irtiqa-icon name="back" />
       </button>
     } @else {
       <button
@@ -34,7 +34,7 @@ import { Logo } from '../shared/logo';
         title="New conversation"
         (click)="conversation.startNew()"
       >
-        <orbit-icon name="compose" />
+        <irtiqa-icon name="compose" />
       </button>
       <button
         type="button"
@@ -43,7 +43,7 @@ import { Logo } from '../shared/logo';
         title="Settings"
         (click)="settingsOpen.set(true)"
       >
-        <orbit-icon name="settings" />
+        <irtiqa-icon name="settings" />
       </button>
     }
   `,

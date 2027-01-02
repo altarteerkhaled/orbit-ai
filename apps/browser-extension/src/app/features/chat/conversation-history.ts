@@ -1,5 +1,5 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import type { Project } from '@orbit/messaging-protocol';
+import type { Project } from '@irtiqa/messaging-protocol';
 import { ExtensionGateway } from '../../core/extension-gateway';
 import type { ConversationItem } from './conversation-items';
 

@@ -1,14 +1,14 @@
-import type { Configuration, FeatureName } from '@orbit/configuration';
+import type { Configuration, FeatureName } from '@irtiqa/configuration';
 import type {
   BridgeMessage,
   ElementContext,
   ExtensionMessageDraft,
   MessageOf,
-} from '@orbit/messaging-protocol';
+} from '@irtiqa/messaging-protocol';
 import type { NotePin } from './content-protocol';
-import type { ConnectionState, ErrorDetails, PolicySource } from '@orbit/shared-types';
+import type { ConnectionState, ErrorDetails, PolicySource } from '@irtiqa/shared-types';
 
-export const PANEL_PORT = 'orbit-panel';
+export const PANEL_PORT = 'irtiqa-panel';
 export const PREFERENCES_KEY = 'preferences';
 
 export type PageAccess = 'none' | 'allowed' | 'blocked' | 'permissionRequired';

@@ -3,9 +3,9 @@ import {
   browserActionSchema,
   browserTools,
   type PageTarget,
-} from '@orbit/messaging-protocol';
-import { assertToolEnabled, authorizeBrowserAction } from '@orbit/policy-engine';
-import { OrbitError, toErrorDetails } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { assertToolEnabled, authorizeBrowserAction } from '@irtiqa/policy-engine';
+import { IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
 import type { ApprovalService } from '../approvals/approval-service';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
@@ -26,7 +26,7 @@ export class BrowserActionService {
   execute(task: Task, candidate: { tool: string; input: unknown }): Promise<unknown> {
     const parsed = browserActionSchema.safeParse(candidate);
     if (!parsed.success) {
-      throw new OrbitError('INVALID_MESSAGE', parsed.error.issues[0]?.message);
+      throw new IrtiqaError('INVALID_MESSAGE', parsed.error.issues[0]?.message);
     }
     return task.runExclusive(() => this.run(task, parsed.data));
   }

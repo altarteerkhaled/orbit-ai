@@ -9,7 +9,7 @@ import { ConversationStore } from './conversation-store';
 const NOTES_ONLY_MESSAGE = 'Apply my notes.';
 
 @Component({
-  selector: 'orbit-composer',
+  selector: 'irtiqa-composer',
   imports: [ErrorNotice, Icon, NoteList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'cancelInspection()' },

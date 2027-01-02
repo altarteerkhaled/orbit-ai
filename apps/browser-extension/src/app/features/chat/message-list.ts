@@ -15,7 +15,7 @@ import { NoteList } from '../inspector/note-list';
 import { ConversationStore } from './conversation-store';
 
 @Component({
-  selector: 'orbit-message-list',
+  selector: 'irtiqa-message-list',
   imports: [
     ActivityRow,
     ApprovalCard,

@@ -7,8 +7,8 @@ import {
   type IpcResponse,
   ipcResponseSchema,
   PendingRequests,
-} from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import { locateBridge } from './locate-bridge';
 
 const CALL_TIMEOUT_MS = 15 * 60_000;
@@ -30,7 +30,7 @@ export class BridgeClient {
       send(socket, { type: 'call', id, token, tool, input });
       const result = await response;
       if (!result.ok) {
-        throw new OrbitError(result.error.code, result.error.message);
+        throw new IrtiqaError(result.error.code, result.error.message);
       }
       return result.value;
     } finally {
@@ -64,7 +64,7 @@ export class BridgeClient {
 
   private disconnect(): void {
     this.connection = undefined;
-    const { code, message } = new OrbitError('BRIDGE_DISCONNECTED');
+    const { code, message } = new IrtiqaError('BRIDGE_DISCONNECTED');
     for (const id of this.activeCalls) {
       this.pending.settle(id, { ok: false, error: { code, message } });
     }
@@ -75,7 +75,7 @@ function openSocket({ socketPath }: BridgeEndpoint): Promise<Socket> {
   return new Promise((resolve, reject) => {
     const socket = connect(socketPath);
     socket.once('connect', () => resolve(socket));
-    socket.on('error', () => reject(new OrbitError('BRIDGE_DISCONNECTED')));
+    socket.on('error', () => reject(new IrtiqaError('BRIDGE_DISCONNECTED')));
   });
 }
 

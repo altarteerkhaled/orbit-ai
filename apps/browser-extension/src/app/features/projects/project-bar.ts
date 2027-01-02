@@ -4,18 +4,18 @@ import { ConversationStore } from '../chat/conversation-store';
 import { ProjectStore } from './project-store';
 
 @Component({
-  selector: 'orbit-project-bar',
+  selector: 'irtiqa-project-bar',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[hidden]': '!visible()' },
   template: `
-    <orbit-icon name="folder" [size]="15" />
+    <irtiqa-icon name="folder" [size]="15" />
     @if (conversation.started()) {
       <strong [title]="active()?.directory ?? ''">{{ active()?.name ?? 'No project' }}</strong>
       @if (active()?.branch; as branch) {
         <span class="branch" [title]="branch">{{ branch }}</span>
       }
-      <orbit-icon
+      <irtiqa-icon
         class="locked"
         name="lock"
         [size]="13"

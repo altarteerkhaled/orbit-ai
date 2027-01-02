@@ -1,4 +1,4 @@
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { ApprovalService } from '../approvals/approval-service';
 import type { PolicyStore } from '../configuration/policy-store';
 import type { SendToExtension } from '../native-messaging/native-channel';
@@ -18,7 +18,7 @@ export class TerminalService {
   taskFor(connectionId: string): Promise<Task> {
     const { allowTerminalSessions, maxBrowserActionsPerTask } = this.policy.current.claude;
     if (!allowTerminalSessions) {
-      throw new OrbitError('FEATURE_DISABLED');
+      throw new IrtiqaError('FEATURE_DISABLED');
     }
     const sessionId = `terminal-${connectionId}`;
     const active = this.tasks.forSession(sessionId);

@@ -1,16 +1,15 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'orbit-logo',
+  selector: 'irtiqa-logo',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg viewBox="0 0 32 32" aria-hidden="true" [attr.width]="size()" [attr.height]="size()">
       <rect width="32" height="32" rx="8" fill="var(--primary)" />
-      <g fill="none" stroke="#fff" stroke-width="2">
-        <ellipse cx="16" cy="16" rx="10.5" ry="4.6" transform="rotate(-35 16 16)" />
-      </g>
-      <circle cx="16" cy="16" r="3.4" fill="#fff" />
-      <circle cx="24" cy="9" r="2.2" fill="#fff" />
+      <rect x="5.5" y="21" width="6" height="5.5" rx="1" fill="#fff" />
+      <rect x="13" y="16.5" width="6" height="10" rx="1" fill="#fff" />
+      <rect x="20.5" y="12" width="6" height="14.5" rx="1" fill="#fff" />
+      <path transform="translate(11 9.5) rotate(-32) scale(0.085)" d="M74,0 C74,-8 60,-11 46,-11 L20,-11 L-14,-60 L-30,-60 L-12,-11 L-44,-9 L-58,-27 L-70,-27 L-62,0 L-70,27 L-58,27 L-44,9 L-12,11 L-30,60 L-14,60 L20,11 L46,11 C60,11 74,8 74,0 Z" fill="#fff" />
     </svg>
   `,
   styles: `

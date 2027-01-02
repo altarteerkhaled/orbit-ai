@@ -1,4 +1,4 @@
-import { OrbitError, type Result } from '@orbit/shared-types';
+import { IrtiqaError, type Result } from '@irtiqa/shared-types';
 import type { ContentCommand } from '../contracts/content-protocol';
 
 export async function injectContentScript(tabId: number): Promise<string> {
@@ -11,9 +11,9 @@ export async function injectContentScript(tabId: number): Promise<string> {
       return injection.documentId;
     }
   } catch {
-    throw new OrbitError('SITE_ACCESS_REQUIRED', 'Chrome does not allow access to this page.');
+    throw new IrtiqaError('SITE_ACCESS_REQUIRED', 'Chrome does not allow access to this page.');
   }
-  throw new OrbitError('PAGE_CHANGED');
+  throw new IrtiqaError('PAGE_CHANGED');
 }
 
 export async function sendToPage<T>(
@@ -24,10 +24,10 @@ export async function sendToPage<T>(
   const response = await chrome.tabs
     .sendMessage<ContentCommand, Result<T>>(tabId, command, { documentId })
     .catch(() => {
-      throw new OrbitError('PAGE_CHANGED');
+      throw new IrtiqaError('PAGE_CHANGED');
     });
   if (!response.ok) {
-    throw new OrbitError(response.error.code, response.error.message);
+    throw new IrtiqaError(response.error.code, response.error.message);
   }
   return response.value;
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import type { ConnectionState } from '@orbit/shared-types';
+import type { ConnectionState } from '@irtiqa/shared-types';
 import { ExtensionGateway } from '../../core/extension-gateway';
 
 const labels: Record<ConnectionState, string> = {
@@ -12,7 +12,7 @@ const labels: Record<ConnectionState, string> = {
 };
 
 @Component({
-  selector: 'orbit-connection-badge',
+  selector: 'irtiqa-connection-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'status', '[attr.data-state]': 'state()' },
   template: `{{ label() }}`,

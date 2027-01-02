@@ -5,15 +5,15 @@ import { Settings } from '../features/settings/settings';
 import { Header } from './header';
 
 @Component({
-  selector: 'orbit-root',
+  selector: 'irtiqa-root',
   imports: [Chat, Header, Settings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <orbit-header [(settingsOpen)]="settingsOpen" />
+    <irtiqa-header [(settingsOpen)]="settingsOpen" />
     @if (settingsOpen()) {
-      <orbit-settings />
+      <irtiqa-settings />
     } @else {
-      <orbit-chat />
+      <irtiqa-chat />
     }
   `,
   styles: `

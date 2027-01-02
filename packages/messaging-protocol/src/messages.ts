@@ -1,5 +1,5 @@
-import { configurationSchema, userPreferencesSchema } from '@orbit/configuration';
-import { connectionStates, errorCodes, policySources } from '@orbit/shared-types';
+import { configurationSchema, userPreferencesSchema } from '@irtiqa/configuration';
+import { connectionStates, errorCodes, policySources } from '@irtiqa/shared-types';
 import { z } from 'zod';
 import { browserActionSchema, browserToolNames, pageTargetSchema } from './browser-tools';
 import { elementNoteSchema } from './element';
@@ -141,11 +141,11 @@ export const bridgeMessageSchema = z.discriminatedUnion('type', [
 export type Project = z.infer<typeof projectSchema>;
 export type ExtensionMessage = z.infer<typeof extensionMessageSchema>;
 export type BridgeMessage = z.infer<typeof bridgeMessageSchema>;
-export type OrbitMessage = ExtensionMessage | BridgeMessage;
-export type MessageOf<T extends OrbitMessage['type'], M extends OrbitMessage = OrbitMessage> =
+export type IrtiqaMessage = ExtensionMessage | BridgeMessage;
+export type MessageOf<T extends IrtiqaMessage['type'], M extends IrtiqaMessage = IrtiqaMessage> =
   Extract<M, { type: T }>;
 
-type Draft<M> = M extends OrbitMessage ? Omit<M, 'id' | 'timestamp'> : never;
+type Draft<M> = M extends IrtiqaMessage ? Omit<M, 'id' | 'timestamp'> : never;
 export type ExtensionMessageDraft = Draft<ExtensionMessage>;
 export type BridgeMessageDraft = Draft<BridgeMessage>;
 

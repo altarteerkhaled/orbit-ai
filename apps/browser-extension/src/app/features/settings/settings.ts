@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import type { FeatureName, UserPreferences } from '@orbit/configuration';
+import type { FeatureName, UserPreferences } from '@irtiqa/configuration';
 import { ExtensionGateway } from '../../core/extension-gateway';
 import { PreferencesStore } from '../../core/preferences-store';
 import { ErrorNotice } from '../../shared/error-notice';
@@ -15,7 +15,7 @@ const featureLabels: Record<FeatureName, string> = {
 };
 
 @Component({
-  selector: 'orbit-settings',
+  selector: 'irtiqa-settings',
   imports: [ConnectionBadge, ErrorNotice, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings.html',

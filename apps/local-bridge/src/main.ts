@@ -5,7 +5,7 @@ import { AgentSdkClient } from './claude/agent-sdk-client';
 import { loadConfiguration } from './configuration/load-configuration';
 
 const callerOrigin = process.argv[2];
-const { ORBIT_EXTENSION_ID: extensionId, ORBIT_CLAUDE_PATH: claudeExecutable = '' } = process.env;
+const { IRTIQA_EXTENSION_ID: extensionId, IRTIQA_CLAUDE_PATH: claudeExecutable = '' } = process.env;
 
 if (!extensionId || callerOrigin !== `chrome-extension://${extensionId}/`) {
   console.error('The bridge can only be started by the approved browser extension.');

@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import type { ErrorDetails } from '@orbit/shared-types';
+import type { ErrorDetails } from '@irtiqa/shared-types';
 import {
   type ConnectionSnapshot,
   PANEL_PORT,

@@ -1,6 +1,6 @@
-import type { BrowserAction, PageTarget } from '@orbit/messaging-protocol';
-import { assertOriginAllowed, assertToolEnabled, authorizeBrowserAction } from '@orbit/policy-engine';
-import { captureResult, OrbitError } from '@orbit/shared-types';
+import type { BrowserAction, PageTarget } from '@irtiqa/messaging-protocol';
+import { assertOriginAllowed, assertToolEnabled, authorizeBrowserAction } from '@irtiqa/policy-engine';
+import { captureResult, IrtiqaError } from '@irtiqa/shared-types';
 import type { ElementTarget } from '../contracts/content-protocol';
 import type { BrowserRequest, ConnectionManager } from './connection-manager';
 import { injectContentScript, sendToPage } from './content-client';
@@ -60,7 +60,7 @@ export class BrowserExecutor {
   }: Extract<BrowserRequest, { type: 'BROWSER_ACTION_REQUEST' }>): Promise<unknown> {
     const current = await this.resolve(taskId, action);
     if (!isSameTarget(current, target)) {
-      throw new OrbitError('PAGE_CHANGED');
+      throw new IrtiqaError('PAGE_CHANGED');
     }
     const { requiresApproval } = authorizeBrowserAction(this.connection.policy, action, current, {
       autoMode: this.tasks.isAutomatic(taskId),
@@ -108,10 +108,10 @@ export class BrowserExecutor {
 
   private async landedPage(tabId: number): Promise<{ url: string; title: string }> {
     const tab = await chrome.tabs.get(tabId).catch(() => {
-      throw new OrbitError('TAB_CLOSED');
+      throw new IrtiqaError('TAB_CLOSED');
     });
     if (!tab.url) {
-      throw new OrbitError('ORIGIN_NOT_ALLOWED', 'The page moved to a website that is not approved.');
+      throw new IrtiqaError('ORIGIN_NOT_ALLOWED', 'The page moved to a website that is not approved.');
     }
     assertOriginAllowed(this.connection.policy, tab.url);
     return describeLocation({ url: tab.url, title: tab.title });

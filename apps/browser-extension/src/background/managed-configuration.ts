@@ -3,8 +3,8 @@ import {
   type Configuration,
   defaultConfiguration,
   managedConfigurationSchema,
-} from '@orbit/configuration';
-import { OrbitError } from '@orbit/shared-types';
+} from '@irtiqa/configuration';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 export async function loadManagedConfiguration(): Promise<Configuration | undefined> {
   const stored = await chrome.storage.managed.get().catch(() => ({}));
@@ -13,7 +13,7 @@ export async function loadManagedConfiguration(): Promise<Configuration | undefi
   }
   const parsed = managedConfigurationSchema.safeParse(stored);
   if (!parsed.success) {
-    throw new OrbitError('INVALID_CONFIGURATION');
+    throw new IrtiqaError('INVALID_CONFIGURATION');
   }
   return applyManagedConfiguration(defaultConfiguration, parsed.data);
 }

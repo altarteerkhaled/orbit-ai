@@ -2,14 +2,14 @@ import { chmod, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { assertNotWritable, type ConfigurationPaths, loadConfiguration } from './load-configuration';
+import { administratorPath, assertNotWritable, type ConfigurationPaths, loadConfiguration } from './load-configuration';
 
 const uid = process.getuid?.() ?? 0;
 let directory: string;
 let paths: ConfigurationPaths;
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orbit-config-'));
+  directory = await mkdtemp(join(tmpdir(), 'irtiqa-config-'));
   paths = { administrator: join(directory, 'admin.json'), development: join(directory, 'dev.json') };
 });
 afterEach(() => rm(directory, { recursive: true }));
@@ -26,6 +26,15 @@ describe.skipIf(process.platform === 'win32')('bridge configuration', () => {
     const { configuration, source } = await loadConfiguration(paths, uid);
     expect(source).toBe('administrator');
     expect(configuration.browser.allowScroll).toBe(false);
+  });
+
+  it('keeps a company file from before the rename in force', async () => {
+    const previous = join(directory, 'previous.json');
+    expect(administratorPath(paths.administrator, previous)).toBe(paths.administrator);
+    await write(previous, {});
+    expect(administratorPath(paths.administrator, previous)).toBe(previous);
+    await write(paths.administrator, {});
+    expect(administratorPath(paths.administrator, previous)).toBe(paths.administrator);
   });
 
   it('fails closed when the administrator file is unprotected, foreign or invalid', async () => {

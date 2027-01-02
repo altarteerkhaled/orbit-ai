@@ -2,8 +2,8 @@ import type {
   BrowserAction,
   BrowserToolInput,
   BrowserToolOutput,
-} from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { DataCollection, ElementTarget } from '../contracts/content-protocol';
 import { collectElementContext, summarizeElement } from './element-context';
 import { accessibleLabel, elementRole, isVisible, visibleText } from './element-description';
@@ -53,7 +53,7 @@ export function performAction(
   if ('ref' in action.input && action.input.ref) {
     const { fingerprint } = describeTarget(action.input.ref, dataCollection);
     if (fingerprint !== expectedFingerprint) {
-      throw new OrbitError('PAGE_CHANGED');
+      throw new IrtiqaError('PAGE_CHANGED');
     }
   }
   switch (action.tool) {
@@ -70,7 +70,7 @@ export function performAction(
     case 'browser_scroll':
       return scrollPage(action.input);
     default:
-      throw new OrbitError('INVALID_MESSAGE');
+      throw new IrtiqaError('INVALID_MESSAGE');
   }
 }
 
@@ -134,7 +134,7 @@ function inspectElement(
 function clickElement({ ref }: BrowserToolInput<'browser_click'>): { clicked: true } {
   const element = elementFor(ref);
   if (element instanceof HTMLInputElement && element.type === 'file') {
-    throw new OrbitError('SENSITIVE_FIELD');
+    throw new IrtiqaError('SENSITIVE_FIELD');
   }
   assertInteractable(element);
   if (element instanceof HTMLElement) {
@@ -149,7 +149,7 @@ function clickElement({ ref }: BrowserToolInput<'browser_click'>): { clicked: tr
 function enterText({ ref, text }: BrowserToolInput<'browser_type'>): { entered: true } {
   const element = elementFor(ref);
   if (isSensitiveField(element)) {
-    throw new OrbitError('SENSITIVE_FIELD');
+    throw new IrtiqaError('SENSITIVE_FIELD');
   }
   assertInteractable(element);
   if (element instanceof HTMLSelectElement) {
@@ -159,7 +159,7 @@ function enterText({ ref, text }: BrowserToolInput<'browser_type'>): { entered: 
   } else if (element instanceof HTMLElement && element.isContentEditable) {
     element.textContent = text;
   } else {
-    throw new OrbitError('ELEMENT_NOT_INTERACTABLE');
+    throw new IrtiqaError('ELEMENT_NOT_INTERACTABLE');
   }
   element.dispatchEvent(new InputEvent('input', { bubbles: true, data: text }));
   element.dispatchEvent(new Event('change', { bubbles: true }));
@@ -169,14 +169,14 @@ function enterText({ ref, text }: BrowserToolInput<'browser_type'>): { entered: 
 function replaceValue(field: HTMLInputElement | HTMLTextAreaElement, text: string): void {
   const isTextField = elementRole(field) === 'text field';
   if (!isTextField || field.readOnly) {
-    throw new OrbitError('ELEMENT_NOT_INTERACTABLE');
+    throw new IrtiqaError('ELEMENT_NOT_INTERACTABLE');
   }
   const prototype =
     field instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
   field.focus({ preventScroll: true });
   Object.getOwnPropertyDescriptor(prototype, 'value')!.set!.call(field, text);
   if (field.value.replaceAll('\r\n', '\n') !== text.replaceAll('\r\n', '\n')) {
-    throw new OrbitError('ELEMENT_NOT_INTERACTABLE', 'The field does not accept this value.');
+    throw new IrtiqaError('ELEMENT_NOT_INTERACTABLE', 'The field does not accept this value.');
   }
 }
 
@@ -185,7 +185,7 @@ function selectOption(field: HTMLSelectElement, label: string): void {
     ({ text, disabled }) => !disabled && text.trim().toLowerCase() === label.trim().toLowerCase(),
   );
   if (!option) {
-    throw new OrbitError('ELEMENT_NOT_FOUND', 'The select field has no such option.');
+    throw new IrtiqaError('ELEMENT_NOT_FOUND', 'The select field has no such option.');
   }
   field.value = option.value;
 }
@@ -216,7 +216,7 @@ function scrollPage({
 
 function assertInteractable(element: Element): void {
   if (!isVisible(element) || element.matches(':disabled, [aria-disabled="true"]')) {
-    throw new OrbitError('ELEMENT_NOT_INTERACTABLE');
+    throw new IrtiqaError('ELEMENT_NOT_INTERACTABLE');
   }
   element.scrollIntoView({ block: 'center', behavior: 'instant' });
   const { x, y, width, height } = element.getBoundingClientRect();
@@ -224,7 +224,7 @@ function assertInteractable(element: Element): void {
   const reachable =
     topmost && (element.contains(topmost) || topmost.contains(element) || isLabelOf(topmost, element));
   if (!reachable) {
-    throw new OrbitError('ELEMENT_NOT_INTERACTABLE');
+    throw new IrtiqaError('ELEMENT_NOT_INTERACTABLE');
   }
 }
 

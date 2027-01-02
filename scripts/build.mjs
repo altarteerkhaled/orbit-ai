@@ -13,7 +13,7 @@ const nodeBundle = {
   target: 'node20',
   format: 'esm',
   banner: {
-    js: "import { createRequire as orbitRequire } from 'node:module'; const require = orbitRequire(import.meta.url);",
+    js: "import { createRequire as irtiqaRequire } from 'node:module'; const require = irtiqaRequire(import.meta.url);",
   },
 };
 

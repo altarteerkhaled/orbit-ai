@@ -6,16 +6,16 @@ export const isWindows = process.platform === 'win32';
 export function runtimeDirectory(): string {
   const { XDG_RUNTIME_DIR } = process.env;
   if (XDG_RUNTIME_DIR) {
-    return join(XDG_RUNTIME_DIR, 'orbit-ai');
+    return join(XDG_RUNTIME_DIR, 'irtiqa');
   }
   return isWindows
-    ? join(homedir(), '.local/share/orbit-ai/run')
-    : join(tmpdir(), `orbit-ai-${userInfo().uid}`);
+    ? join(homedir(), '.local/share/irtiqa/run')
+    : join(tmpdir(), `irtiqa-${userInfo().uid}`);
 }
 
 export function bridgeSocketPath(pid = process.pid): string {
   return isWindows
-    ? `\\\\.\\pipe\\orbit-ai-bridge-${pid}`
+    ? `\\\\.\\pipe\\irtiqa-bridge-${pid}`
     : join(runtimeDirectory(), `bridge-${pid}.sock`);
 }
 

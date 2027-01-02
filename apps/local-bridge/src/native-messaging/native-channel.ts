@@ -6,8 +6,8 @@ import {
   type ExtensionMessage,
   extensionMessageSchema,
   MessageDeduplicator,
-} from '@orbit/messaging-protocol';
-import { errorCatalog } from '@orbit/shared-types';
+} from '@irtiqa/messaging-protocol';
+import { errorCatalog } from '@irtiqa/shared-types';
 import { encodeFrame, FrameDecoder } from './framing';
 
 export type SendToExtension = (draft: BridgeMessageDraft) => void;

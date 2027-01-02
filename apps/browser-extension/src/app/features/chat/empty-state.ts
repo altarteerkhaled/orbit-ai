@@ -7,18 +7,18 @@ import { ConversationHistory } from './conversation-history';
 import { ConversationStore } from './conversation-store';
 
 @Component({
-  selector: 'orbit-empty-state',
+  selector: 'irtiqa-empty-state',
   imports: [ErrorNotice, Icon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (gateway.connection().error; as error) {
-      <orbit-error-notice [error]="error">
+      <irtiqa-error-notice [error]="error">
         <button class="button" type="button" (click)="gateway.dispatch({ type: 'reconnect' })">
           Retry
         </button>
-      </orbit-error-notice>
+      </irtiqa-error-notice>
     } @else {
-      <orbit-logo [size]="44" />
+      <irtiqa-logo [size]="44" />
       <h1>What should we do on this page?</h1>
       <p>Ask a question, or select an element and describe the change you want.</p>
       @if (canSuggest()) {
@@ -47,7 +47,7 @@ import { ConversationStore } from './conversation-store';
               title="Delete chat"
               (click)="history.remove(saved.sessionId)"
             >
-              <orbit-icon name="close" [size]="14" />
+              <irtiqa-icon name="close" [size]="14" />
             </button>
           </li>
         }

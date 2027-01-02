@@ -1,4 +1,4 @@
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 const NAVIGATION_TIMEOUT_MS = 15_000;
 const NAVIGATION_START_MS = 400;
@@ -23,7 +23,7 @@ function observeNavigation(
       chrome.tabs.onRemoved.removeListener(onRemoved);
       complete();
     };
-    const timedOut = () => finish(() => reject(new OrbitError('TIMEOUT', 'The page did not load.')));
+    const timedOut = () => finish(() => reject(new IrtiqaError('TIMEOUT', 'The page did not load.')));
     const startTimer = setTimeout(
       () => (required ? timedOut() : finish(resolve)),
       startWithinMs,
@@ -43,7 +43,7 @@ function observeNavigation(
     };
     const onRemoved = (removedTabId: number) => {
       if (removedTabId === tabId) {
-        finish(() => reject(new OrbitError('TAB_CLOSED')));
+        finish(() => reject(new IrtiqaError('TAB_CLOSED')));
       }
     };
     chrome.tabs.onUpdated.addListener(onUpdated);

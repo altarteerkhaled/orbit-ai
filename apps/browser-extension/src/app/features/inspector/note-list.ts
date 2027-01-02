@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import type { ElementNote } from '@orbit/messaging-protocol';
+import type { ElementNote } from '@irtiqa/messaging-protocol';
 import { Icon } from '../../shared/icon';
 
 @Component({
-  selector: 'orbit-note-list',
+  selector: 'irtiqa-note-list',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -26,7 +26,7 @@ import { Icon } from '../../shared/icon';
               [attr.aria-label]="'Remove component ' + ($index + 1)"
               (click)="removed.emit($index)"
             >
-              <orbit-icon name="close" [size]="14" />
+              <irtiqa-icon name="close" [size]="14" />
             </button>
           }
         </li>

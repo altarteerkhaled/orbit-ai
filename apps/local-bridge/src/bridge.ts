@@ -1,7 +1,7 @@
 import { homedir } from 'node:os';
 import type { Readable, Writable } from 'node:stream';
-import { type ExtensionMessage, type MessageOf, PROTOCOL_VERSION } from '@orbit/messaging-protocol';
-import { OrbitError, toErrorDetails } from '@orbit/shared-types';
+import { type ExtensionMessage, type MessageOf, PROTOCOL_VERSION } from '@irtiqa/messaging-protocol';
+import { IrtiqaError, toErrorDetails } from '@irtiqa/shared-types';
 import { ApprovalService } from './approvals/approval-service';
 import { BrowserActionService } from './browser-actions/browser-action-service';
 import { ExtensionBrowser } from './browser-actions/extension-browser';
@@ -89,7 +89,7 @@ export class Bridge {
       return;
     }
     if (!this.ready) {
-      this.channel.send({ type: 'ERROR', payload: toErrorDetails(new OrbitError('TASK_NOT_AUTHORIZED')) });
+      this.channel.send({ type: 'ERROR', payload: toErrorDetails(new IrtiqaError('TASK_NOT_AUTHORIZED')) });
       return;
     }
     switch (message.type) {
@@ -121,13 +121,13 @@ export class Bridge {
     }
     try {
       if (payload.protocolVersion !== PROTOCOL_VERSION) {
-        throw new OrbitError('INVALID_MESSAGE');
+        throw new IrtiqaError('INVALID_MESSAGE');
       }
       const { configuration, source } = await this.dependencies.loadConfiguration();
       this.policy.load(configuration);
       const method = await this.claude.detectAuthentication();
       if (!configuration.claude.allowedAuthentication.includes(method)) {
-        throw new OrbitError('CLAUDE_AUTHENTICATION_NOT_APPROVED');
+        throw new IrtiqaError('CLAUDE_AUTHENTICATION_NOT_APPROVED');
       }
       if (configuration.claude.allowTerminalSessions) {
         await this.ipc.publishEndpoint(this.terminal.token);
@@ -154,7 +154,7 @@ export class Bridge {
 
   private async handleToolCall(call: ToolCall): Promise<unknown> {
     if (!this.ready) {
-      throw new OrbitError('TASK_NOT_AUTHORIZED');
+      throw new IrtiqaError('TASK_NOT_AUTHORIZED');
     }
     const task = await this.taskFor(call);
     const cancel = () => task.cancel();
@@ -176,7 +176,7 @@ export class Bridge {
     const sessionId = this.chat.sessionForToken(token);
     const task = sessionId && this.tasks.forSession(sessionId);
     if (!task) {
-      throw new OrbitError('TASK_NOT_AUTHORIZED');
+      throw new IrtiqaError('TASK_NOT_AUTHORIZED');
     }
     return task;
   }

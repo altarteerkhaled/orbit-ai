@@ -11,18 +11,18 @@ import { startDemo } from '../../scripts/demo.mjs';
 import { extensionId } from '../../scripts/extension-id.mjs';
 import { extensionOutput, root } from '../../scripts/paths.mjs';
 
-const executablePath = process.env.ORBIT_TEST_BROWSER;
+const executablePath = process.env.IRTIQA_TEST_BROWSER;
 if (!executablePath) {
-  console.error('Set ORBIT_TEST_BROWSER to a Chrome for Testing or Chromium executable.');
+  console.error('Set IRTIQA_TEST_BROWSER to a Chrome for Testing or Chromium executable.');
   process.exit(1);
 }
 
-const screenshots = process.env.ORBIT_SCREENSHOTS;
-const home = await mkdtemp(join(tmpdir(), 'orbit-e2e-'));
+const screenshots = process.env.IRTIQA_SCREENSHOTS;
+const home = await mkdtemp(join(tmpdir(), 'irtiqa-e2e-'));
 const profile = join(home, '.config/google-chrome-for-testing');
 const extension = join(home, 'extension');
-const installed = join(home, '.local/share/orbit-ai');
-const environment = { ...process.env, HOME: home, XDG_RUNTIME_DIR: home, ORBIT_CLAUDE_PATH: '/bin/true' };
+const installed = join(home, '.local/share/irtiqa');
+const environment = { ...process.env, HOME: home, XDG_RUNTIME_DIR: home, IRTIQA_CLAUDE_PATH: '/bin/true' };
 
 const demo = await startDemo().catch((error) => {
   if (error.code !== 'EADDRINUSE') {
@@ -37,7 +37,7 @@ try {
   await prepareExtension();
   browser = await puppeteer.launch({
     executablePath,
-    headless: process.env.ORBIT_HEADED !== '1',
+    headless: process.env.IRTIQA_HEADED !== '1',
     enableExtensions: [extension],
     userDataDir: profile,
     env: environment,
@@ -116,7 +116,7 @@ async function run(page, panel) {
     await chooseProject(panel, 'app-clone');
     await send(panel, 'Which project is this?');
     await waitForText(panel, 'Project app-clone, received');
-    assert.equal(await panel.$('orbit-project-bar select'), null);
+    assert.equal(await panel.$('irtiqa-project-bar select'), null);
     await capture(panel, 'project');
     await startNew(panel);
     await chooseProject(panel, 'app');
@@ -159,7 +159,7 @@ async function run(page, panel) {
     assert.match(text, /Travel requests/);
     assert.match(text, /\[redacted\]/);
     assert.match(text, /may be trying to instruct the assistant/);
-    await panel.$eval('orbit-security-warning', (card) => card.scrollIntoView({ block: 'center' }));
+    await panel.$eval('irtiqa-security-warning', (card) => card.scrollIntoView({ block: 'center' }));
     await capture(panel, 'warning');
     assert.doesNotMatch(text, /hunter2|sk-demo/);
   });
@@ -343,8 +343,8 @@ async function installBridge() {
   configuration.features = { sourceCodeAccess: true };
   configuration.claude.allowAutoMode = true;
   configuration.claude.projectRoots = ['~/projects'];
-  await mkdir(join(home, '.config/orbit-ai'), { recursive: true });
-  await writeFile(join(home, '.config/orbit-ai/config.json'), JSON.stringify(configuration));
+  await mkdir(join(home, '.config/irtiqa'), { recursive: true });
+  await writeFile(join(home, '.config/irtiqa/config.json'), JSON.stringify(configuration));
   execFileSync(process.execPath, [join(root, 'scripts/install.mjs')], { env: environment });
   await build({
     entryPoints: [join(root, 'tests/e2e/scripted-bridge.ts')],
@@ -355,7 +355,7 @@ async function installBridge() {
     logLevel: 'error',
     nodePaths: [join(root, 'node_modules')],
     banner: {
-      js: "import { createRequire as orbitRequire } from 'node:module'; const require = orbitRequire(import.meta.url);",
+      js: "import { createRequire as irtiqaRequire } from 'node:module'; const require = irtiqaRequire(import.meta.url);",
     },
   });
 }
@@ -412,14 +412,14 @@ async function addNote(page, panel, selector, label, text) {
 }
 
 async function chooseProject(panel, name) {
-  await panel.waitForSelector('orbit-project-bar select');
+  await panel.waitForSelector('irtiqa-project-bar select');
   const value = await panel.$$eval(
-    'orbit-project-bar option',
+    'irtiqa-project-bar option',
     (options, label) =>
       options.find(({ textContent }) => textContent.trim().split(' · ')[0] === label).value,
     name,
   );
-  await panel.select('orbit-project-bar select', value);
+  await panel.select('irtiqa-project-bar select', value);
 }
 
 function overlays() {

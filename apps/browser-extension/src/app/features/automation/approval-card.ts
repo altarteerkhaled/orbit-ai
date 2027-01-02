@@ -18,12 +18,12 @@ const headings = {
 const outcomes = { approved: 'Approved', rejected: 'Rejected', expired: 'Expired' };
 
 @Component({
-  selector: 'orbit-approval-card',
+  selector: 'irtiqa-approval-card',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header>
-      <orbit-icon name="shield" />
+      <irtiqa-icon name="shield" />
       <strong>{{ heading() }}</strong>
     </header>
     <dl>

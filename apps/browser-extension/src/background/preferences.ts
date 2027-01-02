@@ -1,4 +1,4 @@
-import { type UserPreferences, userPreferencesSchema } from '@orbit/configuration';
+import { type UserPreferences, userPreferencesSchema } from '@irtiqa/configuration';
 import { PREFERENCES_KEY } from '../contracts/panel-protocol';
 
 export async function loadPreferences(): Promise<UserPreferences> {

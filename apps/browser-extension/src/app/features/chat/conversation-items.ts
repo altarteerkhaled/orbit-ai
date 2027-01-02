@@ -1,5 +1,5 @@
-import type { ElementNote, MessageOf } from '@orbit/messaging-protocol';
-import type { ErrorDetails } from '@orbit/shared-types';
+import type { ElementNote, MessageOf } from '@irtiqa/messaging-protocol';
+import type { ErrorDetails } from '@irtiqa/shared-types';
 
 export type ApprovalState = 'pending' | 'approved' | 'rejected' | 'expired';
 export type Activity = MessageOf<'ACTIVITY_UPDATE'>['payload'];

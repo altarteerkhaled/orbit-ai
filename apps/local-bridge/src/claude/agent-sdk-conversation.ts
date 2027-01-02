@@ -4,7 +4,7 @@ import type {
   SDKMessage,
   SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
-import { OrbitError } from '@orbit/shared-types';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { ClaudeConversation } from './claude-client';
 import { PromptQueue } from './prompt-queue';
 
@@ -35,11 +35,11 @@ export class AgentSdkConversation implements ClaudeConversation {
     try {
       await this.readTurn(onText);
     } catch (error) {
-      if (error instanceof OrbitError) {
+      if (error instanceof IrtiqaError) {
         throw error;
       }
       this.close();
-      throw new OrbitError('CLAUDE_FAILED');
+      throw new IrtiqaError('CLAUDE_FAILED');
     } finally {
       clearTimeout(graceTimer);
       signal.removeEventListener('abort', interrupt);
@@ -53,23 +53,23 @@ export class AgentSdkConversation implements ClaudeConversation {
   }
 
   private async readTurn(onText: (text: string) => void): Promise<void> {
-    let failure: OrbitError | undefined;
+    let failure: IrtiqaError | undefined;
     while (true) {
       const { value: message, done } = await this.query.next();
       if (done) {
         this.closed = true;
-        throw new OrbitError('CLAUDE_FAILED');
+        throw new IrtiqaError('CLAUDE_FAILED');
       }
       const text = streamedText(message);
       if (text) {
         onText(text);
       }
       if (message.type === 'assistant' && message.error) {
-        failure = toOrbitError(message.error);
+        failure = toIrtiqaError(message.error);
       }
       if (message.type === 'result') {
         if (failure || message.is_error) {
-          throw failure ?? new OrbitError('CLAUDE_FAILED');
+          throw failure ?? new IrtiqaError('CLAUDE_FAILED');
         }
         return;
       }
@@ -90,12 +90,12 @@ function streamedText(message: SDKMessage): string | undefined {
     : undefined;
 }
 
-function toOrbitError(error: SDKAssistantMessageError): OrbitError {
+function toIrtiqaError(error: SDKAssistantMessageError): IrtiqaError {
   if (error === 'authentication_failed' || error === 'oauth_org_not_allowed') {
-    return new OrbitError('CLAUDE_NOT_AUTHENTICATED');
+    return new IrtiqaError('CLAUDE_NOT_AUTHENTICATED');
   }
   if (error === 'rate_limit' || error === 'overloaded' || error === 'billing_error') {
-    return new OrbitError('CLAUDE_FAILED', 'Claude is at its usage limit or temporarily busy.');
+    return new IrtiqaError('CLAUDE_FAILED', 'Claude is at its usage limit or temporarily busy.');
   }
-  return new OrbitError('CLAUDE_FAILED');
+  return new IrtiqaError('CLAUDE_FAILED');
 }

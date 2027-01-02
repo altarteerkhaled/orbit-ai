@@ -1,5 +1,5 @@
-import type { MessageOf } from '@orbit/messaging-protocol';
-import { captureResult } from '@orbit/shared-types';
+import type { MessageOf } from '@irtiqa/messaging-protocol';
+import { captureResult } from '@irtiqa/shared-types';
 import type { ContentCommand, NotePin } from '../contracts/content-protocol';
 import type { ConnectionManager } from './connection-manager';
 import { injectContentScript, sendToPage } from './content-client';

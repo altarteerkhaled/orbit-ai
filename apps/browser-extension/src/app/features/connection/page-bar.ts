@@ -4,22 +4,22 @@ import { Icon } from '../../shared/icon';
 import { SitePermissions } from './site-permissions';
 
 @Component({
-  selector: 'orbit-page-bar',
+  selector: 'irtiqa-page-bar',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[hidden]': 'page().access === "none"' },
   template: `
     @switch (page().access) {
       @case ('allowed') {
-        <orbit-icon name="globe" [size]="15" />
+        <irtiqa-icon name="globe" [size]="15" />
         <span>{{ host() }}</span>
       }
       @case ('blocked') {
-        <orbit-icon name="lock" [size]="15" />
+        <irtiqa-icon name="lock" [size]="15" />
         <span>This page is not an approved website</span>
       }
       @case ('permissionRequired') {
-        <orbit-icon name="lock" [size]="15" />
+        <irtiqa-icon name="lock" [size]="15" />
         <span>{{ host() || 'Approved websites' }} need your permission</span>
         <button type="button" class="button" (click)="permissions.request()">Allow access</button>
       }

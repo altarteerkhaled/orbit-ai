@@ -1,8 +1,8 @@
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import type { Project } from '@orbit/messaging-protocol';
-import { assertProjectAllowed } from '@orbit/policy-engine';
-import { OrbitError } from '@orbit/shared-types';
+import type { Project } from '@irtiqa/messaging-protocol';
+import { assertProjectAllowed } from '@irtiqa/policy-engine';
+import { IrtiqaError } from '@irtiqa/shared-types';
 import type { PolicyStore } from '../configuration/policy-store';
 
 export class ProjectCatalog {
@@ -25,7 +25,7 @@ export class ProjectCatalog {
     assertProjectAllowed(this.policy.current, directory);
     const project = await describeProject(directory);
     if (!project) {
-      throw new OrbitError('PROJECT_UNAVAILABLE');
+      throw new IrtiqaError('PROJECT_UNAVAILABLE');
     }
     return project;
   }

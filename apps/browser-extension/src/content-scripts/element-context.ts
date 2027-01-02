@@ -1,4 +1,4 @@
-import type { ElementContext, ElementSummary } from '@orbit/messaging-protocol';
+import type { ElementContext, ElementSummary } from '@irtiqa/messaging-protocol';
 import type { DataCollection } from '../contracts/content-protocol';
 import { accessibleLabel, elementRole, visibleText } from './element-description';
 import { refFor } from './element-registry';

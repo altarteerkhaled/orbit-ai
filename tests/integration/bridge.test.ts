@@ -7,7 +7,7 @@ import {
   applyManagedConfiguration,
   defaultConfiguration,
   type ManagedConfiguration,
-} from '@orbit/configuration';
+} from '@irtiqa/configuration';
 import {
   type BridgeMessage,
   createMessage,
@@ -15,9 +15,9 @@ import {
   type MessageOf,
   type PageTarget,
   PROTOCOL_VERSION,
-} from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
-import { bridgeSocketPath } from '@orbit/shared-types/node';
+} from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
+import { bridgeSocketPath } from '@irtiqa/shared-types/node';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BridgeClient } from '../../apps/browser-mcp/src/transport/bridge-client';
 import { Bridge } from '../../apps/local-bridge/src/bridge';
@@ -43,7 +43,7 @@ let directory: string;
 let stopBridge: (() => Promise<void>) | undefined;
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orbit-bridge-'));
+  directory = await mkdtemp(join(tmpdir(), 'irtiqa-bridge-'));
   vi.stubEnv('XDG_RUNTIME_DIR', directory);
 });
 afterEach(async () => {
@@ -135,8 +135,8 @@ function scriptedConversation({ bridgeSocket, bridgeToken }: ConversationOptions
   return {
     closed: false,
     async send(_prompt: string, signal: AbortSignal, onText: (text: string) => void) {
-      vi.stubEnv('ORBIT_BRIDGE_SOCKET', bridgeSocket);
-      vi.stubEnv('ORBIT_BRIDGE_TOKEN', bridgeToken);
+      vi.stubEnv('IRTIQA_BRIDGE_SOCKET', bridgeSocket);
+      vi.stubEnv('IRTIQA_BRIDGE_TOKEN', bridgeToken);
       await turn(new BridgeClient(), signal, onText);
     },
     close: () => undefined,
@@ -147,7 +147,7 @@ const click: Turn = async (browser, signal, say) => {
   try {
     say(JSON.stringify(await browser.call('browser_click', { ref: 'e1' }, signal)));
   } catch (error) {
-    say((error as OrbitError).code);
+    say((error as IrtiqaError).code);
   }
 };
 
@@ -170,7 +170,7 @@ describe('bridge', () => {
 
   it('reports unavailable and unapproved authentication', async () => {
     const missing = await startBridge({
-      claude: { detectAuthentication: () => Promise.reject(new OrbitError('CLAUDE_NOT_INSTALLED')) },
+      claude: { detectAuthentication: () => Promise.reject(new IrtiqaError('CLAUDE_NOT_INSTALLED')) },
     });
     expect((await missing.handshake()).payload.state).toBe('claudeUnavailable');
     await stopBridge?.();
@@ -278,8 +278,8 @@ describe('bridge', () => {
   it('refuses unknown tokens and drops malformed clients', async () => {
     const socketPath = bridgeSocketPath();
     await (await startBridge()).handshake();
-    vi.stubEnv('ORBIT_BRIDGE_SOCKET', socketPath);
-    vi.stubEnv('ORBIT_BRIDGE_TOKEN', 'forged');
+    vi.stubEnv('IRTIQA_BRIDGE_SOCKET', socketPath);
+    vi.stubEnv('IRTIQA_BRIDGE_TOKEN', 'forged');
     await expect(
       new BridgeClient().call('browser_get_active_tab', {}, new AbortController().signal),
     ).rejects.toMatchObject({ code: 'TASK_NOT_AUTHORIZED' });

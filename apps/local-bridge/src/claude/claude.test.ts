@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applyManagedConfiguration, defaultConfiguration } from '@orbit/configuration';
+import { applyManagedConfiguration, defaultConfiguration } from '@irtiqa/configuration';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ApprovalService } from '../approvals/approval-service';
 import { PolicyStore } from '../configuration/policy-store';
@@ -16,7 +16,7 @@ let project: string;
 const task = new Task('session', 60);
 
 beforeAll(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'orbit-project-'));
+  directory = await mkdtemp(join(tmpdir(), 'irtiqa-project-'));
   project = join(directory, 'app');
   await mkdir(project);
   await writeFile(join(project, 'main.ts'), '');

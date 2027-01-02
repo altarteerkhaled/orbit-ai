@@ -24,7 +24,7 @@ try {
     throw new Error(`Content does not fit on: ${overflowing.join(', ')}`);
   }
   await page.pdf({
-    path: join(docs, 'Orbit-AI-Overview.pdf'),
+    path: join(docs, 'IRTIQA-Overview.pdf'),
     preferCSSPageSize: true,
     printBackground: true,
     tagged: true,

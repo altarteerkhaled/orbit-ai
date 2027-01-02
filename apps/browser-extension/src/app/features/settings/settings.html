@@ -1,13 +1,13 @@
 <section>
   <h2>Claude connection</h2>
   <div class="row">
-    <orbit-connection-badge />
+    <irtiqa-connection-badge />
     <button type="button" class="button" (click)="gateway.dispatch({ type: 'reconnect' })">
       Reconnect
     </button>
   </div>
   @if (gateway.connection().error; as error) {
-    <orbit-error-notice [error]="error" />
+    <irtiqa-error-notice [error]="error" />
   }
 </section>
 
@@ -40,14 +40,14 @@
             (change)="toggleFeature(feature.name, $event)"
           />
         } @else {
-          <span class="managed"><orbit-icon name="lock" [size]="13" />Off by company</span>
+          <span class="managed"><irtiqa-icon name="lock" [size]="13" />Off by company</span>
         }
       </label>
     }
   </section>
 
   <section class="company">
-    <h2><orbit-icon name="lock" [size]="14" />Managed by your company</h2>
+    <h2><irtiqa-icon name="lock" [size]="14" />Managed by your company</h2>
     <h3>Browser actions</h3>
     <dl>
       @for (permission of automation(); track permission.label) {

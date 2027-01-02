@@ -4,7 +4,7 @@ import {
   type ElementNote,
   MAX_ELEMENT_NOTES,
   MAX_NOTE_LENGTH,
-} from '@orbit/messaging-protocol';
+} from '@irtiqa/messaging-protocol';
 import type { NotePin } from '../../../contracts/content-protocol';
 import { ExtensionGateway } from '../../core/extension-gateway';
 

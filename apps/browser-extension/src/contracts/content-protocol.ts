@@ -1,5 +1,5 @@
-import type { Configuration } from '@orbit/configuration';
-import type { BrowserAction, ElementContext, PageTarget } from '@orbit/messaging-protocol';
+import type { Configuration } from '@irtiqa/configuration';
+import type { BrowserAction, ElementContext, PageTarget } from '@irtiqa/messaging-protocol';
 
 export type DataCollection = Configuration['dataCollection'];
 

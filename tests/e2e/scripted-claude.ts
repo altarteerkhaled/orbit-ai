@@ -80,8 +80,8 @@ class ScriptedConversation implements ClaudeConversation {
         command: process.execPath,
         args: [this.mcpServerScript],
         env: {
-          ORBIT_BRIDGE_SOCKET: this.options.bridgeSocket,
-          ORBIT_BRIDGE_TOKEN: this.options.bridgeToken,
+          IRTIQA_BRIDGE_SOCKET: this.options.bridgeSocket,
+          IRTIQA_BRIDGE_TOKEN: this.options.bridgeToken,
         },
       }),
     );

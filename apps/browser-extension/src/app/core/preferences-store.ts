@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { type FeatureName, type UserPreferences, userPreferencesSchema } from '@orbit/configuration';
+import { type FeatureName, type UserPreferences, userPreferencesSchema } from '@irtiqa/configuration';
 import { PREFERENCES_KEY } from '../../contracts/panel-protocol';
 
 @Injectable({ providedIn: 'root' })

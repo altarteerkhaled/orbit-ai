@@ -3,9 +3,9 @@ import {
   type Configuration,
   type FeatureName,
   matchesOriginPattern,
-} from '@orbit/configuration';
-import type { BrowserAction, BrowserToolName, PageTarget } from '@orbit/messaging-protocol';
-import { OrbitError } from '@orbit/shared-types';
+} from '@irtiqa/configuration';
+import type { BrowserAction, BrowserToolName, PageTarget } from '@irtiqa/messaging-protocol';
+import { IrtiqaError } from '@irtiqa/shared-types';
 
 type BrowserPermission =
   | 'allowNavigation'
@@ -27,7 +27,7 @@ const requiredPermission: Record<BrowserToolName, BrowserPermission | null> = {
 
 export function assertFeature(configuration: Configuration, feature: FeatureName): void {
   if (!configuration.features[feature]) {
-    throw new OrbitError('FEATURE_DISABLED');
+    throw new IrtiqaError('FEATURE_DISABLED');
   }
 }
 
@@ -48,7 +48,7 @@ export function isOriginAllowed(configuration: Configuration, url: string): bool
 
 export function assertOriginAllowed(configuration: Configuration, url: string): void {
   if (!isOriginAllowed(configuration, url)) {
-    throw new OrbitError('ORIGIN_NOT_ALLOWED');
+    throw new IrtiqaError('ORIGIN_NOT_ALLOWED');
   }
 }
 
@@ -63,7 +63,7 @@ export function isToolEnabled(configuration: Configuration, tool: BrowserToolNam
 
 export function assertToolEnabled(configuration: Configuration, tool: BrowserToolName): void {
   if (!isToolEnabled(configuration, tool)) {
-    throw new OrbitError('FEATURE_DISABLED');
+    throw new IrtiqaError('FEATURE_DISABLED');
   }
 }
 
@@ -95,7 +95,7 @@ export function authorizeBrowserAction(
 
 export function assertAutoModeAllowed({ claude }: Configuration): void {
   if (!claude.allowAutoMode) {
-    throw new OrbitError('FEATURE_DISABLED', 'Auto mode is disabled by policy.');
+    throw new IrtiqaError('FEATURE_DISABLED', 'Auto mode is disabled by policy.');
   }
 }
 

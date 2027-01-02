@@ -20,7 +20,7 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 @Component({
-  selector: 'orbit-icon',
+  selector: 'irtiqa-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg

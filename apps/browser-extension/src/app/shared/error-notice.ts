@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { errorCatalog, type ErrorDetails } from '@orbit/shared-types';
+import { errorCatalog, type ErrorDetails } from '@irtiqa/shared-types';
 import { Icon } from './icon';
 
 @Component({
-  selector: 'orbit-error-notice',
+  selector: 'irtiqa-error-notice',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'alert' },
   template: `
-    <orbit-icon name="alert" />
+    <irtiqa-icon name="alert" />
     <div>
       <strong>{{ error().message }}</strong>
       <p>{{ recovery() }}</p>
@@ -25,7 +25,7 @@ import { Icon } from './icon';
       background: var(--tint);
       font-size: 13px;
     }
-    orbit-icon {
+    irtiqa-icon {
       margin-top: 1px;
       color: var(--primary);
     }
